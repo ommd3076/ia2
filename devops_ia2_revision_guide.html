@@ -626,45 +626,97 @@ docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
 docker ps</pre></div>
               <p>Verify in browser: open <code>http://localhost:4000/posts</code> (shows 1 post with <code>"id": 1</code>). Right-hand port MUST stay <code>3000</code>.</p>
             </li>
-            <li><span class="step-num">3</span><h4>Open Postman Desktop App (No Sign-In)</h4><p>Launch <b>Postman</b> from Start Menu &rarr; click <b>Continue with the lightweight API Client</b> (or <i>Skip and go to the app</i>). Paste test scripts in <b>Tests</b> tab (older Postman) or <b>Scripts &rarr; Post-response</b> (newer Postman).</p></li>
-            <li><span class="step-num">4</span><h4>Request 1: POST — Create a Post (Expect 201, 2/2 PASS)</h4><p>Method: <b>POST</b> &bull; URL: <code>http://localhost:4000/posts</code> &bull; <b>Body &rarr; raw &rarr; JSON</b>:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
+            <li><span class="step-num">3</span><h4>Open Postman Desktop App (No Sign-In)</h4><p>Launch <b>Postman</b> from Start Menu &rarr; click <b>Continue with the lightweight API Client</b> (or <i>Skip and go to the app</i>).<br>
+            &bull; <b>Where to put JSON Body (Requests 1 &amp; 4 only):</b> Click <b>Body</b> tab &rarr; select <b>raw</b> &rarr; change dropdown from Text to <b>JSON</b>.<br>
+            &bull; <b>Where to put Test Scripts (all 6 requests):</b> Click <b>Scripts &rarr; Post-response</b> (newer Postman) or <b>Tests</b> tab (older Postman) &rarr; click <b>Send</b> &rarr; open <b>Test Results</b> tab at bottom.</p></li>
+            <li><span class="step-num">4</span><h4>Request 1: POST — Create a Post (Expect <code>201 Created</code>, 2/2 PASS)</h4>
+              <p><b>Method &amp; URL:</b> <code>POST</code> &rarr; <code>http://localhost:4000/posts</code></p>
+              <div class="two" style="margin-top:8px">
+                <div class="panel">
+                  <div class="k">BODY &rarr; RAW &rarr; JSON</div>
+                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
   "title": "DevOps Lab Exam",
   "body": "Testing POST via Docker",
   "userId": 1
 }</pre></div>
-              <p><b>Tests / Post-response Script:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 201", () =&gt; pm.response.to.have.status(201));
-pm.test("Check Title", () =&gt;
-  pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));</pre></div>
-              <p><i>(First POST on a fresh container creates <code>id: 2</code>. If yours returns another ID, use that ID in Requests 3–6.)</i></p>
+                </div>
+                <div class="panel mint">
+                  <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
+                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 201", () =&gt; {
+  pm.response.to.have.status(201);
+});
+
+pm.test("Check Title", () =&gt; {
+  pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam");
+});</pre></div>
+                </div>
+              </div>
+              <p style="margin-top:8px"><i>(First POST on a fresh container creates <code>id: 2</code>. If yours returns a different ID, use that ID in Requests 3–6.)</i></p>
             </li>
-            <li><span class="step-num">5</span><h4>Request 2: GET — List All Posts (Expect 200, 1/1 PASS)</h4><p>Method: <b>GET</b> &bull; URL: <code>http://localhost:4000/posts</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));</pre></div>
+            <li><span class="step-num">5</span><h4>Request 2: GET — List All Posts (Expect <code>200 OK</code>, 1/1 PASS)</h4>
+              <p><b>Method &amp; URL:</b> <code>GET</code> &rarr; <code>http://localhost:4000/posts</code> &bull; <b>Body:</b> None</p>
+              <div class="panel mint" style="margin-top:8px">
+                <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
+                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+  pm.response.to.have.status(200);
+});</pre></div>
+              </div>
             </li>
-            <li><span class="step-num">6</span><h4>Request 3: GET — Read One Post by ID (Expect 200, 2/2 PASS)</h4><p>Method: <b>GET</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));
-pm.test("Check Title", () =&gt;
-  pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));</pre></div>
+            <li><span class="step-num">6</span><h4>Request 3: GET — Read One Post by ID (Expect <code>200 OK</code>, 2/2 PASS)</h4>
+              <p><b>Method &amp; URL:</b> <code>GET</code> &rarr; <code>http://localhost:4000/posts/2</code> &bull; <b>Body:</b> None</p>
+              <div class="panel mint" style="margin-top:8px">
+                <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
+                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+  pm.response.to.have.status(200);
+});
+
+pm.test("Check Title", () =&gt; {
+  pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam");
+});</pre></div>
+              </div>
             </li>
-            <li><span class="step-num">7</span><h4>Request 4: PUT — Update the Post (Expect 200, 2/2 PASS)</h4><p>Method: <b>PUT</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; <b>Body &rarr; raw &rarr; JSON</b>:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
+            <li><span class="step-num">7</span><h4>Request 4: PUT — Update the Post (Expect <code>200 OK</code>, 2/2 PASS)</h4>
+              <p><b>Method &amp; URL:</b> <code>PUT</code> &rarr; <code>http://localhost:4000/posts/2</code></p>
+              <div class="two" style="margin-top:8px">
+                <div class="panel">
+                  <div class="k">BODY &rarr; RAW &rarr; JSON</div>
+                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
   "title": "Updated Local Post",
   "body": "Updated via PUT",
   "userId": 1
 }</pre></div>
-              <p><b>Tests / Post-response Script:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));
-pm.test("Check Update", () =&gt;
-  pm.expect(pm.response.json().title).to.eql("Updated Local Post"));</pre></div>
+                </div>
+                <div class="panel mint">
+                  <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
+                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+  pm.response.to.have.status(200);
+});
+
+pm.test("Check Update", () =&gt; {
+  pm.expect(pm.response.json().title).to.eql("Updated Local Post");
+});</pre></div>
+                </div>
+              </div>
             </li>
-            <li><span class="step-num">8</span><h4>Request 5: DELETE — Remove the Post (Expect 200, 1/1 PASS)</h4><p>Method: <b>DELETE</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));</pre></div>
+            <li><span class="step-num">8</span><h4>Request 5: DELETE — Remove the Post (Expect <code>200 OK</code>, 1/1 PASS)</h4>
+              <p><b>Method &amp; URL:</b> <code>DELETE</code> &rarr; <code>http://localhost:4000/posts/2</code> &bull; <b>Body:</b> None</p>
+              <div class="panel mint" style="margin-top:8px">
+                <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
+                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+  pm.response.to.have.status(200);
+});</pre></div>
+              </div>
             </li>
-            <li><span class="step-num">9</span><h4>Request 6: GET After Delete — Negative Test (Expect 404, 1/1 PASS)</h4><p>Method: <b>GET</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 404", () =&gt; pm.response.to.have.status(404));</pre></div>
+            <li><span class="step-num">9</span><h4>Request 6: GET After Delete — Negative Test (Expect <code>404 Not Found</code>, 1/1 PASS)</h4>
+              <p><b>Method &amp; URL:</b> <code>GET</code> &rarr; <code>http://localhost:4000/posts/2</code> &bull; <b>Body:</b> None</p>
+              <div class="panel mint" style="margin-top:8px">
+                <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
+                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 404", () =&gt; {
+  pm.response.to.have.status(404);
+});</pre></div>
+              </div>
             </li>
-            <li><span class="step-num">10</span><h4>Demonstrate Failure &amp; Cleanup (Postman &rarr; CMD)</h4><p>Change <code>"Updated Local Post"</code> to <code>"Wrong Title"</code> in Request 4 and click Send to show <b>FAIL</b> with expected vs actual. After the lab, run in CMD: <code>docker rm -f devops-api</code> (or view request logs anytime via <code>docker logs devops-api</code>).</p></li>
+            <li><span class="step-num">10</span><h4>Demonstrate Failure &amp; Cleanup (Postman &rarr; CMD)</h4><p>In Request 4's script, change <code>"Updated Local Post"</code> to <code>"Wrong Title"</code> and click <b>Send</b> &rarr; Test Results shows <b>FAIL</b> (expected vs actual). After the lab, run in CMD: <code>docker rm -f devops-api</code> (or check logs anytime via <code>docker logs devops-api</code>).</p></li>
           </ul>
         </div>
       </div>
@@ -688,8 +740,7 @@ FROM python:3.11-slim
 WORKDIR /app
 COPY app.py .
 CMD ["python", "app.py"]</pre></div>
-              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre># Start Local Docker Registry (run once)
-docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</pre></div>
+              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker start local-registry || docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</pre></div>
             </div>
             <div class="panel mint">
               <div class="k">JENKINSFILE (BUILD + TAG + PUSH)</div>
