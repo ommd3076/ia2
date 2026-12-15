@@ -585,43 +585,86 @@ public class AppTest {
       <div class="proc-box">
         <div class="proc-header">
           <h3>Experiment 08: REST API Testing with Postman &amp; Docker</h3>
-          <span class="meta">anilkumarbh/abh-json:1.0 | Port 4000:3000</span>
+          <span class="meta">anilkumarbh/abh-json:1.0 | Port 4000:3000 | All 6 Full Tests</span>
         </div>
         <div class="proc-body">
           <div class="two">
             <div class="panel sky">
-              <div class="k">DOCKER SETUP COMMANDS</div>
+              <div class="k">STEP 1 &amp; 2: PULL &amp; RUN API ON PORT 4000 (CMD)</div>
               <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
+docker images
+
 docker rm -f devops-api
 docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
-docker ps
-docker logs devops-api</pre></div>
-              <p class="body" style="margin-top:8px"><i>Verify:</i> Open <code>http://localhost:4000/posts</code> in Chrome (shows <code>"id": 1</code>). Right port MUST be <code>3000</code>.</p>
+docker ps</pre></div>
+              <p class="body" style="margin-top:8px"><i>Verify:</i> <code>docker ps</code> shows <code>0.0.0.0:4000-&gt;3000/tcp</code>. Open <code>http://localhost:4000/posts</code> in Chrome/Brave (shows seed post <code>"id": 1</code>). Always run <code>docker rm -f devops-api</code> first to clear any stopped container!</p>
             </div>
-            <div class="panel mint">
-              <div class="k">6 REQUESTS + TEST SCRIPTS</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// 1. POST http://localhost:4000/posts (Body: raw JSON)
-{ "title": "DevOps Lab Exam", "body": "Testing POST via Docker", "userId": 1 }
-// Tests (Expect 201):
-pm.test("Status 201", () =&gt; pm.response.to.have.status(201));
-pm.test("Check Title", () =&gt; pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
-
-// 2. GET http://localhost:4000/posts -&gt; Status 200
-// 3. GET http://localhost:4000/posts/2 -&gt; Status 200 + Check Title
-// 4. PUT http://localhost:4000/posts/2 (Body: title="Updated Local Post") -&gt; 200
-// 5. DELETE http://localhost:4000/posts/2 -&gt; Status 200
-// 6. GET http://localhost:4000/posts/2 -&gt; Status 404 (Negative test!)</pre></div>
+            <div class="panel yellow">
+              <div class="k">EXPECTED RESULTS &amp; FAILURE DEMO</div>
+              <p class="body">
+                1. <b>POST /posts</b> &rarr; <code>201 Created</code> (2/2 PASS)<br>
+                2. <b>GET /posts</b> &rarr; <code>200 OK</code> (1/1 PASS)<br>
+                3. <b>GET /posts/2</b> &rarr; <code>200 OK</code> (2/2 PASS)<br>
+                4. <b>PUT /posts/2</b> &rarr; <code>200 OK</code> (2/2 PASS)<br>
+                5. <b>DELETE /posts/2</b> &rarr; <code>200 OK</code> (1/1 PASS)<br>
+                6. <b>GET /posts/2</b> (after delete) &rarr; <code>404 Not Found</code> (1/1 PASS)<br><br>
+                <b>Demonstrate Failure:</b> In Test 4 (PUT), change <code>"Updated Local Post"</code> to <code>"Wrong Title"</code> &amp; click Send &rarr; Test Results shows <b>FAIL</b>.<br>
+                <b>Reset for Fresh Run (id 2):</b> <code>docker rm -f devops-api</code> then re-run Step 2.
+              </p>
             </div>
           </div>
 
           <ul class="proc-steps">
-            <li><span class="step-num">1</span><h4>Pull &amp; Run API Container (Windows CMD — Any Folder!)</h4><p>Start <b>Docker Desktop</b>. Open <b>Windows Command Prompt (<code>cmd</code>)</b> in any folder (no local files needed) and run:<br>
-            <code>docker pull anilkumarbh/abh-json:1.0</code><br>
-            <code>docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0</code><br>
-            Check <code>docker ps</code> shows <code>0.0.0.0:4000-&gt;3000/tcp</code>, then open <code>http://localhost:4000/posts</code> in Chrome/Brave (shows seed post <code>"id": 1</code>).</p></li>
-            <li><span class="step-num">2</span><h4>Open Postman Desktop App (No Sign-In)</h4><p>Launch <b>Postman</b> from Start Menu &rarr; on the sign-in screen click <b>Continue with the lightweight API Client</b> (or <i>Skip and go to the app</i>).</p></li>
-            <li><span class="step-num">3</span><h4>Run All 6 Requests (Postman Top Bar + Body + Tests)</h4><p>For each of the 6 calls: pick HTTP method + enter URL at top &rarr; for <code>POST</code>/<code>PUT</code> click <b>Body &rarr; raw &rarr; JSON</b> dropdown &rarr; click <b>Tests</b> tab (or <b>Scripts &rarr; Post-response</b>) &rarr; paste <code>pm.test(...)</code> script &rarr; click <b>Send</b> &rarr; check <b>Test Results</b> tab at bottom = PASS.</p></li>
-            <li><span class="step-num">4</span><h4>Demonstrate Failure &amp; Clean Up (Postman &rarr; CMD)</h4><p>In Request 4 (<code>PUT /posts/2</code>), change <code>"Updated Local Post"</code> in the test assertion to <code>"Wrong Title"</code> &rarr; Send &rarr; shows FAIL. Back in <b>Windows CMD</b>, clean up with <code>docker rm -f devops-api</code>.</p></li>
+            <li><span class="step-num">1</span><h4>Pull the API Image (Windows CMD — Any Folder)</h4><p>Start <b>Docker Desktop</b>. Open <b>Windows Command Prompt (<code>cmd</code>)</b> in any folder and run:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
+docker images</pre></div>
+              <p><i>(Always include <code>anilkumarbh/</code>; without it Docker says <code>pull access denied</code>.)</i></p>
+            </li>
+            <li><span class="step-num">2</span><h4>Run the API on Port 4000 (Same CMD)</h4><p>Remove any old stopped <code>devops-api</code> container, start it on host port <code>4000</code> &rarr; container port <code>3000</code>, and check status:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps</pre></div>
+              <p>Verify in browser: open <code>http://localhost:4000/posts</code> (shows 1 post with <code>"id": 1</code>). Right-hand port MUST stay <code>3000</code>.</p>
+            </li>
+            <li><span class="step-num">3</span><h4>Open Postman Desktop App (No Sign-In)</h4><p>Launch <b>Postman</b> from Start Menu &rarr; click <b>Continue with the lightweight API Client</b> (or <i>Skip and go to the app</i>). Paste test scripts in <b>Tests</b> tab (older Postman) or <b>Scripts &rarr; Post-response</b> (newer Postman).</p></li>
+            <li><span class="step-num">4</span><h4>Request 1: POST — Create a Post (Expect 201, 2/2 PASS)</h4><p>Method: <b>POST</b> &bull; URL: <code>http://localhost:4000/posts</code> &bull; <b>Body &rarr; raw &rarr; JSON</b>:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
+  "title": "DevOps Lab Exam",
+  "body": "Testing POST via Docker",
+  "userId": 1
+}</pre></div>
+              <p><b>Tests / Post-response Script:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 201", () =&gt; pm.response.to.have.status(201));
+pm.test("Check Title", () =&gt;
+  pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));</pre></div>
+              <p><i>(First POST on a fresh container creates <code>id: 2</code>. If yours returns another ID, use that ID in Requests 3–6.)</i></p>
+            </li>
+            <li><span class="step-num">5</span><h4>Request 2: GET — List All Posts (Expect 200, 1/1 PASS)</h4><p>Method: <b>GET</b> &bull; URL: <code>http://localhost:4000/posts</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));</pre></div>
+            </li>
+            <li><span class="step-num">6</span><h4>Request 3: GET — Read One Post by ID (Expect 200, 2/2 PASS)</h4><p>Method: <b>GET</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));
+pm.test("Check Title", () =&gt;
+  pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));</pre></div>
+            </li>
+            <li><span class="step-num">7</span><h4>Request 4: PUT — Update the Post (Expect 200, 2/2 PASS)</h4><p>Method: <b>PUT</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; <b>Body &rarr; raw &rarr; JSON</b>:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
+  "title": "Updated Local Post",
+  "body": "Updated via PUT",
+  "userId": 1
+}</pre></div>
+              <p><b>Tests / Post-response Script:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));
+pm.test("Check Update", () =&gt;
+  pm.expect(pm.response.json().title).to.eql("Updated Local Post"));</pre></div>
+            </li>
+            <li><span class="step-num">8</span><h4>Request 5: DELETE — Remove the Post (Expect 200, 1/1 PASS)</h4><p>Method: <b>DELETE</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; pm.response.to.have.status(200));</pre></div>
+            </li>
+            <li><span class="step-num">9</span><h4>Request 6: GET After Delete — Negative Test (Expect 404, 1/1 PASS)</h4><p>Method: <b>GET</b> &bull; URL: <code>http://localhost:4000/posts/2</code> &bull; No body.<br><b>Tests / Post-response Script:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 404", () =&gt; pm.response.to.have.status(404));</pre></div>
+            </li>
+            <li><span class="step-num">10</span><h4>Demonstrate Failure &amp; Cleanup (Postman &rarr; CMD)</h4><p>Change <code>"Updated Local Post"</code> to <code>"Wrong Title"</code> in Request 4 and click Send to show <b>FAIL</b> with expected vs actual. After the lab, run in CMD: <code>docker rm -f devops-api</code> (or view request logs anytime via <code>docker logs devops-api</code>).</p></li>
           </ul>
         </div>
       </div>
