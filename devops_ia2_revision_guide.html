@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F1F0E9">
+<title>DevOps IA-2 Master Guide — All 6 Experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F0E9;--ink:#181816;--blue:#2E4EFF;--orange:#FF8848;
+  --yellow:#EDF261;--mint:#70D8B4;--violet:#A38AFF;--red:#F76960;
+  --sky:#8DCDEF;--line:#B9B9B0;--white:#FFFEF9;
+  --mono:'IBM Plex Mono',ui-monospace,'Cascadia Code',monospace;
+  --display:'Archivo Black','Arial Black',sans-serif;
+  --body:'DM Sans',Arial,sans-serif;--max:1320px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--yellow);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4,p{margin-top:0}
+h1,h2,h3{letter-spacing:-.04em}
+h2{font-family:var(--display);font-size:clamp(28px,4.5vw,60px);line-height:1.02;font-weight:900;max-width:960px;margin-bottom:18px}
+h3{font-size:clamp(18px,2vw,24px);line-height:1.25}
+p{line-height:1.6}
+small,.micro{font:600 11px/1.4 var(--mono);letter-spacing:.05em}
+
+.progress{position:fixed;z-index:100;left:0;top:0;width:0;height:4px;background:var(--blue);transition:width .08s linear}
+.topbar{
+  position:sticky;z-index:90;top:0;min-height:58px;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
+  background:rgba(241,240,233,.96);border-bottom:2px solid var(--ink);
+  backdrop-filter:blur(10px);padding:8px max(16px,calc((100vw - var(--max))/2 + 20px))
+}
+.mark{display:flex;gap:8px;align-items:center;font:900 15px var(--display);letter-spacing:-.06em;white-space:nowrap}
+.mark-symbol{width:20px;height:20px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:rotate(-12deg)}
+.mark-symbol i{display:block;background:var(--blue)}
+.mark-symbol i:nth-child(2){background:var(--orange)}
+.mark-symbol i:nth-child(3){background:var(--mint)}
+.mark-symbol i:nth-child(4){background:var(--ink)}
+.nav{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:7px 9px;font:600 10px/1.2 var(--mono);text-transform:uppercase;white-space:nowrap;border-radius:2px}
+.nav a:hover,.nav a.active{background:var(--yellow)}
+.edition{font:600 10px var(--mono);text-align:right;white-space:nowrap}
+.edition span{display:block;color:#686860}
+
+.wrap{max-width:var(--max);margin:auto;padding:0 28px}
+.section{padding:56px 0 52px;border-bottom:2px solid var(--ink);position:relative}
+.eyebrow{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow:before{content:'';display:inline-block;width:28px;height:5px;background:var(--blue)}
+.lead{font-size:clamp(16px,1.8vw,22px);line-height:1.45;max-width:860px;margin-bottom:18px}
+.section-index{position:absolute;right:max(20px,calc((100vw - var(--max))/2 + 28px));top:50px;color:rgba(24,24,22,.1);font:900 clamp(54px,7vw,110px)/1 var(--display);pointer-events:none}
+
+.hero{background:var(--paper);padding:34px 0 0;border-bottom:2px solid var(--ink)}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:28px;gap:10px}
+.hero-top span{font:600 11px var(--mono);text-transform:uppercase}
+.hero-title{font:900 clamp(38px,7vw,98px)/.9 var(--display);letter-spacing:-.07em;text-transform:uppercase;margin:0 0 22px}
+.hero-title span{color:var(--blue);display:block}
+.hero-intro{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;margin-bottom:32px;align-items:end}
+.hero-intro p{font-size:clamp(16px,1.8vw,22px);margin:0}
+.hero-detail{border-top:2px solid var(--ink);padding-top:10px}
+.hero-detail p{font-size:13.5px;margin:6px 0 0}
+.hero-ribbon{display:grid;grid-template-columns:repeat(6,1fr);border-top:2px solid var(--ink)}
+.hero-ribbon a{display:block;padding:14px 14px;border-right:2px solid var(--ink);transition:transform .12s}
+.hero-ribbon a:last-child{border-right:0}
+.hero-ribbon a:hover{filter:brightness(.97)}
+.hero-ribbon small{display:block;margin-bottom:10px}
+.hero-ribbon b{font:900 clamp(14px,1.4vw,19px) var(--display);letter-spacing:-.04em;display:block}
+.hero-ribbon a:nth-child(1){background:var(--yellow)}
+.hero-ribbon a:nth-child(2){background:var(--mint)}
+.hero-ribbon a:nth-child(3){background:var(--sky)}
+.hero-ribbon a:nth-child(4){background:var(--violet)}
+.hero-ribbon a:nth-child(5){background:var(--orange)}
+.hero-ribbon a:nth-child(6){background:var(--red);color:#fff}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.panel{border:2px solid var(--ink);border-radius:2px;background:var(--white);padding:18px;min-width:0}
+.panel .k{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.panel.yellow{background:var(--yellow)}
+.panel.mint{background:var(--mint)}
+.panel.sky{background:var(--sky)}
+.panel.violet{background:var(--violet)}
+.panel.orange{background:var(--orange)}
+.panel.black{background:var(--ink);color:var(--paper)}
+.panel .body{font-size:13.5px;line-height:1.55}
+
+.code-wrap{position:relative;margin:10px 0}
+code,pre{font-family:var(--mono)}
+pre{
+  background:#181816;color:#EDF261;padding:14px;padding-top:34px;
+  border:2px solid var(--ink);border-radius:2px;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;font-size:12px;line-height:1.5;margin:0
+}
+.copy-btn{
+  position:absolute;top:6px;right:6px;background:rgba(255,255,255,.12);
+  color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:2px;
+  font:600 10px var(--mono);padding:3px 8px;text-transform:uppercase
+}
+.copy-btn:hover{background:var(--blue);border-color:var(--blue)}
+code{background:rgba(0,0,0,.07);padding:2px 5px;border-radius:2px;font-size:.92em;word-break:break-word}
+.panel.black code{background:rgba(255,255,255,.14);color:#EDF261}
+
+.tab-row{display:flex;gap:6px;border-bottom:2px solid var(--ink);margin:20px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tab-row::-webkit-scrollbar{height:4px}
+.tab-btn{
+  border:2px solid var(--ink);border-bottom:0;padding:11px 14px;min-height:42px;
+  font:700 11.5px var(--mono);background:var(--white);text-transform:uppercase;white-space:nowrap
+}
+.tab-btn.active{background:var(--blue);color:#fff}
+.tab-btn:hover:not(.active){background:var(--yellow)}
+.tab-content{display:none}.tab-content.active{display:block}
+
+.proc-box{border:2px solid var(--ink);background:var(--white);border-radius:2px;overflow:hidden}
+.proc-header{background:var(--ink);color:var(--paper);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.proc-header h3{margin:0;font:900 clamp(17px,2.2vw,22px) var(--display)}
+.proc-header .meta{font:600 11px var(--mono);color:var(--yellow)}
+.proc-body{padding:20px}
+.proc-steps{list-style:none;padding:0;margin:18px 0 0}
+.proc-steps>li{position:relative;padding-left:40px;margin-bottom:18px;border-bottom:1px dashed var(--line);padding-bottom:16px}
+.proc-steps>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.proc-steps .step-num{
+  position:absolute;left:0;top:0;width:28px;height:28px;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font:900 13px var(--mono);border:1.5px solid var(--ink)
+}
+.proc-steps h4{margin:0 0 6px;font:700 16px var(--body)}
+.proc-steps p{font-size:14px;margin:0 0 8px}
+
+.tag{display:inline-block;padding:4px 8px;border:1.5px solid var(--ink);border-radius:2px;font:700 10px/1.2 var(--mono);text-transform:uppercase;margin-bottom:6px}
+.tag.red{background:var(--red);color:#fff}.tag.orange{background:var(--orange)}.tag.yellow{background:var(--yellow)}.tag.mint{background:var(--mint)}.tag.sky{background:var(--sky)}.tag.violet{background:var(--violet)}
+
+.warnlist{border-top:2px solid var(--ink);margin-top:18px}
+.warn{display:grid;grid-template-columns:46px 1fr 1.6fr;gap:16px;align-items:start;padding:18px 8px;border-bottom:1px solid var(--ink)}
+.warn:nth-child(even){background:rgba(247,105,96,.07)}
+.warn .warn-n{font:900 22px var(--display)}
+.warn h3{font-size:17px;margin:0 0 4px}
+.warn p{font-size:13.5px;margin:0 0 6px}
+
+.qa-card{border:2px solid var(--ink);background:var(--white);padding:16px 18px;border-radius:2px;margin-bottom:12px}
+.qa-card .q{font:700 15px/1.35 var(--body);margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.qa-card .q-num{font:900 12px var(--mono);color:var(--blue);background:rgba(46,78,255,.1);padding:2px 7px;border-radius:2px;flex-shrink:0}
+.qa-card .ans{font-size:13.5px;line-height:1.55;color:#282824;border-top:1px dashed var(--line);padding-top:8px}
+
+.quiz-card{border:2px solid var(--ink);background:var(--white);padding:18px;margin-bottom:14px;border-radius:2px}
+.quiz-q{font:700 15px/1.4 var(--body);margin-bottom:12px}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{
+  text-align:left;padding:10px 12px;min-height:42px;border:1.5px solid var(--ink);
+  background:var(--paper);border-radius:2px;font-size:13.5px;line-height:1.35
+}
+.quiz-opt:hover{background:var(--yellow)}
+.quiz-opt.right{background:var(--mint);font-weight:700}
+.quiz-opt.wrong{background:var(--red);color:#fff}
+.quiz-exp{display:none;margin-top:10px;padding:10px 12px;border-left:4px solid var(--blue);background:rgba(46,78,255,.08);font-size:13px}
+.quiz-exp.show{display:block}
+
+.footer{padding:24px 0;background:var(--blue);color:#fff}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.footer b{font:900 19px var(--display)}
+
+@media(max-width:960px){
+  .hero-ribbon{grid-template-columns:repeat(3,1fr)}
+  .hero-ribbon a:nth-child(3){border-right:0}
+  .hero-ribbon a:nth-child(1),.hero-ribbon a:nth-child(2),.hero-ribbon a:nth-child(3){border-bottom:2px solid var(--ink)}
+  .three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .wrap{padding:0 14px}
+  .topbar{grid-template-columns:1fr auto;padding:8px 14px;gap:8px}
+  .nav{grid-column:1/-1;justify-content:flex-start;padding-top:4px;border-top:1px dashed var(--line)}
+  .hero-intro,.two,.three{grid-template-columns:1fr}
+  .hero-ribbon{grid-template-columns:repeat(2,1fr)}
+  .hero-ribbon a{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .hero-ribbon a:nth-child(even){border-right:0}
+  .hero-ribbon a:nth-last-child(-n+2){border-bottom:0}
+  .proc-body{padding:14px}
+  .proc-steps>li{padding-left:34px}
+  .proc-steps .step-num{width:24px;height:24px;font-size:11px}
+  .warn{grid-template-columns:32px 1fr;gap:10px}
+  .warn>div:last-child{grid-column:1/-1}
+  .section-index{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <a class="mark" href="#top"><span class="mark-symbol"><i></i><i></i><i></i><i></i></span>DEVOPS IA-2</a>
+  <nav class="nav">
+    <a href="#procedures">01 / 6 Labs</a>
+    <a href="#mnemonics">02 / Tricks</a>
+    <a href="#errors">03 / Errors</a>
+    <a href="#viva">04 / Viva</a>
+    <a href="#quiz">05 / Phone Quiz</a>
+    <a href="#cheat">06 / Cheat-Sheet</a>
+  </nav>
+  <div class="edition"><b>15 DEC 2026</b><span>EXAM 1:00 PM</span></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span>BISDL506 / B2 Lab Internal Exam</span>
+      <span>Phone + Laptop Ready | All 6 Programs</span>
+    </div>
+    <h1 class="hero-title">DEVOPS IA-2<br><span>COMPLETE</span>6-LAB GUIDE.</h1>
+    <div class="hero-intro">
+      <p>Exact code panels, intuitive click-by-click execution steps, Kubernetes YAML mnemonics, real recorded error fixes, viva Q&amp;A, and tap-to-answer MCQs for class revision.</p>
+      <div class="hero-detail">
+        <span class="micro">TODAY'S GAME PLAN</span>
+        <p><strong>9:45–11:15 (Laptop):</strong> Execute K8s &rarr; Selenium &rarr; Webhooks &rarr; check Exp 10/8.<br><strong>11:30–1:00 (Phone):</strong> Revise codes, tricks &amp; quiz below.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-ribbon">
+    <a href="#procedures" onclick="jumpToProc('proc-exp4', 0)"><small>EXP 04 (1)</small><b>Terraform</b></a>
+    <a href="#procedures" onclick="jumpToProc('proc-exp5', 1)"><small>EXP 05 (2)</small><b>Kubernetes</b></a>
+    <a href="#procedures" onclick="jumpToProc('proc-exp6', 2)"><small>EXP 06 (3)</small><b>Selenium</b></a>
+    <a href="#procedures" onclick="jumpToProc('proc-exp7', 3)"><small>EXP 07 (4)</small><b>Webhooks</b></a>
+    <a href="#procedures" onclick="jumpToProc('proc-exp8', 4)"><small>EXP 08 (5)</small><b>Postman</b></a>
+    <a href="#procedures" onclick="jumpToProc('proc-exp10', 5)"><small>EXP 10 (6)</small><b>Auto Docker</b></a>
+  </div>
+</section>
+
+<!-- SECTION 01: 6 PROCEDURES -->
+<section class="section" id="procedures">
+  <div class="section-index">01</div>
+  <div class="wrap">
+    <div class="eyebrow">01 / All 6 Practicals — Codes &amp; Exact Steps</div>
+    <h2>Full Procedures &amp; Code.</h2>
+    <p class="lead">Tap any experiment below. Write the exact steps + code for your write-up, and follow the commands step-by-step on your laptop.</p>
+
+    <div class="tab-row" id="proc-tabs">
+      <button class="tab-btn active" onclick="showProcTab('proc-exp4', this)">04 / Terraform</button>
+      <button class="tab-btn" onclick="showProcTab('proc-exp5', this)">05 / Kubernetes</button>
+      <button class="tab-btn" onclick="showProcTab('proc-exp6', this)">06 / Selenium</button>
+      <button class="tab-btn" onclick="showProcTab('proc-exp7', this)">07 / Webhooks</button>
+      <button class="tab-btn" onclick="showProcTab('proc-exp8', this)">08 / Postman</button>
+      <button class="tab-btn" onclick="showProcTab('proc-exp10', this)">10 / Auto Docker</button>
+    </div>
+
+    <!-- EXP 4: TERRAFORM -->
+    <div id="proc-exp4" class="tab-content active">
+      <div class="proc-box">
+        <div class="proc-header">
+          <h3>Experiment 04: Infrastructure as Code (Terraform + Docker)</h3>
+          <span class="meta">1 File (main.tf) | Port 8090:80</span>
+        </div>
+        <div class="proc-body">
+          <div class="two">
+            <div class="panel yellow">
+              <div class="k">MAIN.TF (COMPLETE CONFIGURATION)</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}</pre></div>
+              <p class="body" style="margin-top:8px"><i>Critical:</i> Make sure the file is <code>main.tf</code> (not <code>main.tf.txt</code>). Docker Desktop must be running.</p>
+            </div>
+            <div class="panel sky">
+              <div class="k">7 TERRAFORM LIFECYCLE COMMANDS</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform state list
+terraform show
+terraform destroy</pre></div>
+              <p class="body" style="margin-top:8px"><b>Browser URL:</b> <code>http://localhost:8090</code><br>Shows <b>"Welcome to nginx!"</b> once <code>apply</code> completes (type <code>yes</code> when prompted).</p>
+            </div>
+          </div>
+
+          <ul class="proc-steps">
+            <li><span class="step-num">1</span><h4>Start Docker Desktop (Windows App)</h4><p>Open <b>Docker Desktop</b> from Start Menu and wait until bottom-left shows <b>Engine running</b> (green). Keep it open throughout.</p></li>
+            <li><span class="step-num">2</span><h4>Create Desktop\terraform &amp; main.tf (VS Code)</h4><p>On <b>Desktop</b> create folder <code>terraform</code> &rarr; click File Explorer address bar, type <code>cmd</code>, run <code>code .</code> &rarr; inside VS Code Explorer create <code>main.tf</code> (enable File name extensions so it is NOT <code>main.tf.txt</code>) &rarr; paste code &rarr; save (<code>Ctrl + S</code>).</p></li>
+            <li><span class="step-num">3</span><h4>Initialize &amp; Validate (VS Code Terminal inside Desktop\terraform)</h4><p>Open Terminal inside VS Code (<code>Ctrl + ~</code>, confirm prompt is inside <code>...\terraform&gt;</code>) and run:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform init
+terraform fmt
+terraform validate</pre></div>
+              <p><i>(Downloads the <code>kreuzwerker/docker</code> provider and validates syntax.)</i></p>
+            </li>
+            <li><span class="step-num">4</span><h4>Plan &amp; Apply Infrastructure (Same Terminal)</h4><p>Run <code>terraform plan</code> to preview resources, then create the Nginx container:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform plan
+terraform apply</pre></div>
+              <p>Type <code>yes</code> and press Enter.</p>
+            </li>
+            <li><span class="step-num">5</span><h4>Verify Container &amp; Browser (Docker Desktop + Chrome)</h4><p>Open Chrome/Brave &rarr; go to <code>http://localhost:8090</code> &rarr; <b>Welcome to nginx!</b> loads. Also check <b>Docker Desktop &rarr; Containers</b> &rarr; <code>terraform-nginx</code> is Running.</p></li>
+            <li><span class="step-num">6</span><h4>Inspect State &amp; Destroy (Same Terminal)</h4><p>Inspect Terraform state and tear down cleanly:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform state list
+terraform show
+terraform destroy</pre></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXP 5: KUBERNETES -->
+    <div id="proc-exp5" class="tab-content">
+      <div class="proc-box">
+        <div class="proc-header">
+          <h3>Experiment 05: Container Orchestration using Kubernetes</h3>
+          <span class="meta">4 Files | Tomcat Port 8080 &rarr; NodePort 30080</span>
+        </div>
+        <div class="proc-body">
+          <div class="two">
+            <div class="panel mint">
+              <div class="k">DOCKERFILE + INDEX.HTML</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>FROM tomcat:latest
+COPY index.html /usr/local/tomcat/webapps/ROOT/index.html</pre></div>
+              <p class="body" style="margin:8px 0 4px"><b>index.html:</b></p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;&lt;h1&gt;Hello World&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+              <p class="body" style="margin-top:8px"><i>Critical:</i> Tomcat listens on <b>8080</b> inside the container (NOT 80).</p>
+            </div>
+            <div class="panel yellow">
+              <div class="k">SERVICE.YML (AKMS &rarr; TSP &rarr; PPTN)</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>apiVersion: v1
+kind: Service
+metadata:
+  name: kd
+spec:
+  type: NodePort
+  selector:
+    app: kd
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+      nodePort: 30080</pre></div>
+              <p class="body" style="margin-top:8px"><i>Critical:</i> No <code>matchLabels</code> in Service. <code>targetPort: 8080</code> matches Tomcat.</p>
+            </div>
+          </div>
+
+          <div class="panel sky" style="margin-top:14px">
+            <div class="k">DEPLOYMENT.YML (AKMS &rarr; RST &rarr; MS &rarr; NIIP)</div>
+            <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kd
+  labels:
+    app: kd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kd
+  template:
+    metadata:
+      labels:
+        app: kd
+    spec:
+      containers:
+        - name: kd
+          image: kd:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080</pre></div>
+            <p class="body" style="margin-top:8px"><i>Critical:</i> <code>imagePullPolicy: IfNotPresent</code> uses your local <code>kd:latest</code> image instead of failing to pull from Docker Hub.</p>
+          </div>
+
+          <ul class="proc-steps">
+            <li><span class="step-num">1</span><h4>Start Docker Desktop &amp; Enable Kubernetes</h4><p>Open <b>Docker Desktop</b> &rarr; Settings &rarr; Kubernetes &rarr; check <b>Enable Kubernetes</b> &rarr; Apply &amp; Restart. Wait until both Docker Engine &amp; Kubernetes show green at bottom-left.</p></li>
+            <li><span class="step-num">2</span><h4>Create Folder &amp; 4 Files (VS Code)</h4><p>Create folder (e.g. <code>Desktop\kubernetes</code>) &rarr; click address bar, type <code>cmd</code>, run <code>code .</code> &rarr; create <code>Dockerfile</code> (no extension), <code>index.html</code>, <code>deployment.yml</code>, and <code>service.yml</code> inside that folder &rarr; <b>Save all (<code>Ctrl + S</code>)</b>! <i>(Double-check <code>/usr/local/tomcat/...</code> uses slashes, NOT a dot!)</i></p></li>
+            <li><span class="step-num">3</span><h4>Verify Node &amp; Build Image (CMD inside Desktop\kubernetes)</h4><p>Open Terminal/CMD inside your Kubernetes folder and run:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl get nodes
+docker build -t kd .</pre></div>
+              <p><i>(Confirm <code>docker-desktop</code> / <code>desktop-control-plane</code> shows <code>Ready</code>, and don't omit the trailing <code>.</code>)</i></p>
+            </li>
+            <li><span class="step-num">4</span><h4>Apply Deployment &amp; Service (Same Terminal)</h4><p>Run in order:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl apply -f deployment.yml
+kubectl get deployments
+kubectl get pods
+kubectl apply -f service.yml
+kubectl get services</pre></div>
+              <p>Open Chrome/Brave &rarr; <code>http://localhost:30080</code> &rarr; page loads!<br>
+              <i>(Backup ONLY if your PC uses kind-mode Docker Desktop &amp; browser says <code>ERR_CONNECTION_REFUSED</code> even while Pod is <code>1/1 Running</code>: open a 2nd CMD and keep <code>kubectl port-forward service/kd 30080:80</code> running while viewing.)</i></p>
+            </li>
+            <li><span class="step-num">5</span><h4>Scale Replicas (5 &rarr; 2) (CMD inside Desktop\kubernetes)</h4><p>Scale up to 5 Pods and back down to 2:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl scale deployment kd --replicas=5
+kubectl get pods
+kubectl scale deployment kd --replicas=2
+kubectl get pods</pre></div>
+            </li>
+            <li><span class="step-num">6</span><h4>Test Self-Healing &amp; Inspect Endpoints (Same Terminal)</h4><p>Copy one <b><code>Running</code></b> Pod name (NOT a <code>Terminating</code> one!) from <code>kubectl get pods</code>, delete it, then verify a replacement Pod auto-starts + check endpoints:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl delete pod &lt;running-pod-name&gt;
+kubectl get pods
+kubectl get endpoints kd
+kubectl describe service kd</pre></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXP 6: SELENIUM -->
+    <div id="proc-exp6" class="tab-content">
+      <div class="proc-box">
+        <div class="proc-header">
+          <h3>Experiment 06: Automated Web Testing with Selenium &amp; Java</h3>
+          <span class="meta">Eclipse + Maven + ChromeDriver | Toughest Code</span>
+        </div>
+        <div class="proc-body">
+          <div class="two">
+            <div class="panel violet">
+              <div class="k">POM.XML DEPENDENCY</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>&lt;dependency&gt;
+    &lt;groupId&gt;org.seleniumhq.selenium&lt;/groupId&gt;
+    &lt;artifactId&gt;selenium-java&lt;/artifactId&gt;
+    &lt;version&gt;4.25.0&lt;/version&gt;
+&lt;/dependency&gt;</pre></div>
+              <p class="body" style="margin-top:8px"><i>Note:</i> Lab guide also uses <code>4.54.0</code> — both are cached in your local <code>.m2</code> repo.</p>
+            </div>
+            <div class="panel yellow">
+              <div class="k">THE MANDATORY ECLIPSE JRE FIX</div>
+              <p class="body">Eclipse defaults new Maven projects to <code>JavaSE-1.8</code>, which causes a runtime/class error!<br>
+              <strong>Fix:</strong> Right-click Project &rarr; <b>Properties</b> &rarr; <b>Java Build Path</b> &rarr; <b>Libraries</b> &rarr; select <b>JRE System Library</b> &rarr; <b>Edit</b> &rarr; switch to <b>JavaSE-17</b> (or JDK 21/25) &rarr; <b>Apply and Close</b> &rarr; <b>Maven &rarr; Update Project</b>.</p>
+            </div>
+          </div>
+
+          <div class="panel sky" style="margin-top:14px">
+            <div class="k">SRC/MAIN/JAVA/AFT/IONCUDOS.JAVA</div>
+            <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>package AFT;
+
+import java.time.Duration;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class ioncudos {
+    public static void main(String[] args) throws Exception {
+        String username = "@vvce.ac.in", password = "", expectedTitle = "IONERP";
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.manage().window().maximize();
+            driver.get("https://vvce.ion-education.in/login");
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys(username);
+            driver.findElement(By.id("password")).sendKeys(password);
+            driver.findElement(By.xpath("//button[@type='submit' and normalize-space()='Sign In']")).click();
+
+            Thread.sleep(3000);
+            String actualTitle = driver.getTitle();
+            boolean isPass = expectedTitle.equals(actualTitle);
+
+            System.out.println("RESULT: " + (isPass ? "PASS" : "FAIL") + " (Actual Title: " + actualTitle + ")");
+            if (!isPass) throw new AssertionError("Expected: " + expectedTitle + ", Actual: " + actualTitle);
+        } finally {
+            driver.quit();
+        }
+    }
+}</pre></div>
+          </div>
+
+          <ul class="proc-steps">
+            <li><span class="step-num">1</span><h4>Create Maven Project (Eclipse IDE)</h4><p>Open <b>Eclipse</b> &rarr; <b>File &rarr; New &rarr; Project &rarr; Maven &rarr; Maven Project &rarr; Next</b>.<br>
+            &bull; <i>Fast route:</i> Check <b>Create a simple project (skip archetype selection)</b> &rarr; Next.<br>
+            &bull; <i>Archetype route:</i> On Select an Archetype screen, change <b>Catalog</b> (top dropdown) from All Catalogs &rarr; <b>Internal</b> &rarr; Filter <code>quickstart</code> &rarr; pick <b><code>org.apache.maven.archetypes : maven-archetype-quickstart</code></b> &rarr; Next.<br>
+            Enter <b>Group Id:</b> <code>AFT</code>, <b>Artifact Id:</b> <code>SeleniumProject</code> &rarr; <b>Finish</b>. <i>(If Eclipse Console asks <code>Y: :</code>, click inside Console, type <code>y</code>, press Enter.)</i></p></li>
+            <li><span class="step-num">2</span><h4>Add Selenium Dependency (Eclipse Package Explorer &rarr; pom.xml)</h4><p>In <b>Package Explorer (left sidebar)</b>, expand <code>SeleniumProject</code> &rarr; double-click <b><code>pom.xml</code></b> at the bottom. Paste the <code>selenium-java</code> dependency inside <code>&lt;dependencies&gt;...&lt;/dependencies&gt;</code> <i>(or copy from <code>mvnrepository.com</code> &rarr; search <code>selenium-java</code>)</i> &rarr; <b>Save (<code>Ctrl + S</code>)</b> &rarr; Right-click <code>SeleniumProject</code> &rarr; <b>Maven &rarr; Update Project</b> (<code>Alt + F5</code>) &rarr; OK.</p></li>
+            <li><span class="step-num">3</span><h4>Create Package &amp; Class (Package Explorer &rarr; src/main/java)</h4><p>Expand <code>SeleniumProject &rarr; src/main/java</code> &rarr; Right-click &rarr; <b>New &rarr; Package</b> &rarr; <code>AFT</code> &rarr; Finish. Right-click <code>AFT</code> &rarr; <b>New &rarr; Class</b> &rarr; <code>ioncudos</code> (check <code>public static void main</code>) &rarr; paste code above &rarr; enter valid credentials &rarr; <b>Save (<code>Ctrl + S</code>)</b>.</p></li>
+            <li><span class="step-num">4</span><h4>Fix JRE Version (Project Properties)</h4><p>Right-click <code>SeleniumProject</code> &rarr; <b>Properties &rarr; Java Build Path &rarr; Libraries tab</b> &rarr; select <b>JRE System Library [JavaSE-1.8]</b> &rarr; <b>Edit</b> &rarr; choose <b>Execution environment: JavaSE-17</b> (or <b>JavaSE-21</b> matching your PC JDK) &rarr; Finish &rarr; Apply and Close. Also match <b>Properties &rarr; Java Compiler</b> &rarr; then Right-click project &rarr; <b>Maven &rarr; Update Project</b> (<code>Alt + F5</code>).</p></li>
+            <li><span class="step-num">5</span><h4>Run &amp; Verify (Eclipse Editor &rarr; Console)</h4><p>Right-click inside <code>ioncudos.java</code> &rarr; <b>Run As &rarr; Java Application</b>. Chrome launches (or Brave if using <code>ChromeOptions.setBinary</code>), logs into IONERP, checks title, prints <code>RESULT: PASS (Actual Title: IONERP)</code> in <b>Eclipse Console (bottom panel)</b>, and quits.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXP 7: WEBHOOKS -->
+    <div id="proc-exp7" class="tab-content">
+      <div class="proc-box">
+        <div class="proc-header">
+          <h3>Experiment 07: Jenkins CI Pipeline + GitHub Webhooks (Pinggy)</h3>
+          <span class="meta">3 Files | Port 8080 + /github-webhook/</span>
+        </div>
+        <div class="proc-body">
+          <div class="two">
+            <div class="panel orange">
+              <div class="k">APP.JAVA &amp; APPTEST.JAVA</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// App.java
+public class App {
+    public static void main(String[] args) {
+        System.out.println("java application running successfully");
+    }
+}</pre></div>
+              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// AppTest.java
+public class AppTest {
+    public static void main(String[] args) {
+        int a = 10, b = 20, sum = a + b;
+        System.out.println("Sum = " + sum);
+        if (sum == 30) {
+            System.out.println("Test passed.");
+        } else {
+            throw new RuntimeException("Test failed.");
+        }
+    }
+}</pre></div>
+            </div>
+            <div class="panel yellow">
+              <div class="k">JENKINSFILE (NO .TXT EXTENSION!)</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pipeline {
+    agent any
+    stages {
+        stage('checkout') {
+            steps { checkout scm }
+        }
+        stage('build') {
+            steps { bat 'javac App.java AppTest.java' }
+        }
+        stage('test') {
+            steps { bat 'java -cp . AppTest' }
+        }
+        stage('run application') {
+            steps { bat 'java -cp . App' }
+        }
+    }
+    post {
+        success { echo 'pipeline completed successfully' }
+        failure { echo 'pipeline failed' }
+    }
+}</pre></div>
+              <p class="body" style="margin-top:8px"><i>Critical:</i> Space after dot in <code>java -cp . AppTest</code>!</p>
+            </div>
+          </div>
+
+          <ul class="proc-steps">
+            <li><span class="step-num">1</span><h4>Push 3 Files to Public GitHub Repo Root</h4><p>On <b>GitHub.com</b> (or from local CMD), create a <b>Public</b> repo with <code>App.java</code>, <code>AppTest.java</code>, and <code>Jenkinsfile</code> at the <b>repo root</b> (confirm it is NOT <code>Jenkinsfile.txt</code>) on branch <code>main</code>.</p></li>
+            <li><span class="step-num">2</span><h4>Start &amp; Open Jenkins (services.msc &rarr; Browser)</h4><p>If Jenkins isn't running: press Win key &rarr; <code>services.msc</code> &rarr; start <b>Jenkins</b>. Open Chrome/Brave &rarr; <code>http://localhost:8080</code> &rarr; sign in (fresh lab PC password: PowerShell <code>Get-Content "C:\ProgramData\Jenkins\.jenkins\secrets\initialAdminPassword"</code>).</p></li>
+            <li><span class="step-num">3</span><h4>Create Pipeline Job (Jenkins Dashboard)</h4><p>Click <b>New Item</b> &rarr; enter name &rarr; select <b>Pipeline</b> &rarr; OK.<br>
+            &bull; Under <b>Triggers</b>: check <b>GitHub hook trigger for GITScm polling</b>.<br>
+            &bull; Under <b>Pipeline</b>: Definition = <b>Pipeline script from SCM</b> &rarr; SCM = <b>Git</b> &rarr; <b>Repository URL:</b> <code>https://github.com/&lt;user&gt;/&lt;repo&gt;.git</code> <i>(NEVER paste <code>/tree/main</code>!)</i> &rarr; <b>Branch:</b> <code>*/main</code> &rarr; <b>Script Path:</b> <code>Jenkinsfile</code> &rarr; Apply &amp; Save. Click <b>Build Now</b> once for <code>#1</code> baseline.</p></li>
+            <li><span class="step-num">4</span><h4>Start Tunnel via Pinggy (Browser &rarr; Windows CMD)</h4><p>Open <code>https://pinggy.io</code> in browser &rarr; copy the SSH tunnel command for port <code>8080</code> &rarr; paste &amp; run in <b>Windows CMD</b> (keep CMD open!). Copy the generated <code>https://...</code> URL.</p></li>
+            <li><span class="step-num">5</span><h4>Add Webhook (GitHub Repo &rarr; Settings &rarr; Webhooks)</h4><p>Open your GitHub repo &rarr; <b>Settings (top tab) &rarr; Webhooks (left menu) &rarr; Add webhook</b>:<br>
+            &bull; <b>Payload URL:</b> <code>https://&lt;pinggy-url&gt;/github-webhook/</code> <i>(MUST include <code>/github-webhook/</code> trailing slash!)</i><br>
+            &bull; <b>Content type:</b> <code>application/json</code><br>
+            &bull; Select <b>Send me everything</b> &rarr; Click <b>Add webhook</b>.</p></li>
+            <li><span class="step-num">6</span><h4>Trigger &amp; Verify Auto-Build (GitHub Edit &rarr; Jenkins Stage View)</h4><p>Edit <code>App.java</code> or <code>AppTest.java</code> directly on <b>GitHub</b> and click <b>Commit changes</b> (do NOT click Build Now!). Wait <b>5–6 seconds</b>, refresh Jenkins Stage View &rarr; Pinggy shows <code>POST 200 /github-webhook/</code> and Jenkins runs the new build automatically!</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXP 8: POSTMAN -->
+    <div id="proc-exp8" class="tab-content">
+      <div class="proc-box">
+        <div class="proc-header">
+          <h3>Experiment 08: REST API Testing with Postman &amp; Docker</h3>
+          <span class="meta">anilkumarbh/abh-json:1.0 | Port 4000:3000</span>
+        </div>
+        <div class="proc-body">
+          <div class="two">
+            <div class="panel sky">
+              <div class="k">DOCKER SETUP COMMANDS</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps
+docker logs devops-api</pre></div>
+              <p class="body" style="margin-top:8px"><i>Verify:</i> Open <code>http://localhost:4000/posts</code> in Chrome (shows <code>"id": 1</code>). Right port MUST be <code>3000</code>.</p>
+            </div>
+            <div class="panel mint">
+              <div class="k">6 REQUESTS + TEST SCRIPTS</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// 1. POST http://localhost:4000/posts (Body: raw JSON)
+{ "title": "DevOps Lab Exam", "body": "Testing POST via Docker", "userId": 1 }
+// Tests (Expect 201):
+pm.test("Status 201", () =&gt; pm.response.to.have.status(201));
+pm.test("Check Title", () =&gt; pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+// 2. GET http://localhost:4000/posts -&gt; Status 200
+// 3. GET http://localhost:4000/posts/2 -&gt; Status 200 + Check Title
+// 4. PUT http://localhost:4000/posts/2 (Body: title="Updated Local Post") -&gt; 200
+// 5. DELETE http://localhost:4000/posts/2 -&gt; Status 200
+// 6. GET http://localhost:4000/posts/2 -&gt; Status 404 (Negative test!)</pre></div>
+            </div>
+          </div>
+
+          <ul class="proc-steps">
+            <li><span class="step-num">1</span><h4>Pull &amp; Run API Container (Windows CMD — Any Folder!)</h4><p>Start <b>Docker Desktop</b>. Open <b>Windows Command Prompt (<code>cmd</code>)</b> in any folder (no local files needed) and run:<br>
+            <code>docker pull anilkumarbh/abh-json:1.0</code><br>
+            <code>docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0</code><br>
+            Check <code>docker ps</code> shows <code>0.0.0.0:4000-&gt;3000/tcp</code>, then open <code>http://localhost:4000/posts</code> in Chrome/Brave (shows seed post <code>"id": 1</code>).</p></li>
+            <li><span class="step-num">2</span><h4>Open Postman Desktop App (No Sign-In)</h4><p>Launch <b>Postman</b> from Start Menu &rarr; on the sign-in screen click <b>Continue with the lightweight API Client</b> (or <i>Skip and go to the app</i>).</p></li>
+            <li><span class="step-num">3</span><h4>Run All 6 Requests (Postman Top Bar + Body + Tests)</h4><p>For each of the 6 calls: pick HTTP method + enter URL at top &rarr; for <code>POST</code>/<code>PUT</code> click <b>Body &rarr; raw &rarr; JSON</b> dropdown &rarr; click <b>Tests</b> tab (or <b>Scripts &rarr; Post-response</b>) &rarr; paste <code>pm.test(...)</code> script &rarr; click <b>Send</b> &rarr; check <b>Test Results</b> tab at bottom = PASS.</p></li>
+            <li><span class="step-num">4</span><h4>Demonstrate Failure &amp; Clean Up (Postman &rarr; CMD)</h4><p>In Request 4 (<code>PUT /posts/2</code>), change <code>"Updated Local Post"</code> in the test assertion to <code>"Wrong Title"</code> &rarr; Send &rarr; shows FAIL. Back in <b>Windows CMD</b>, clean up with <code>docker rm -f devops-api</code>.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXP 10: AUTO DOCKER -->
+    <div id="proc-exp10" class="tab-content">
+      <div class="proc-box">
+        <div class="proc-header">
+          <h3>Experiment 10: Automated Docker Image Lifecycle (Jenkins + Registry)</h3>
+          <span class="meta">3 Files | Local Registry localhost:5000</span>
+        </div>
+        <div class="proc-body">
+          <div class="two">
+            <div class="panel yellow">
+              <div class="k">APP.PY + DOCKERFILE + REGISTRY CMD</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre># app.py
+print("Hello from Automated Docker Lifecycle")</pre></div>
+              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre># Dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]</pre></div>
+              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre># Start Local Docker Registry (run once)
+docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</pre></div>
+            </div>
+            <div class="panel mint">
+              <div class="k">JENKINSFILE (BUILD + TAG + PUSH)</div>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pipeline {
+    agent any
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "python-app"
+    }
+    stages {
+        stage('1. Checkout Code') {
+            steps { checkout scm }
+        }
+        stage('2. Application Build &amp; Test') {
+            steps { bat 'python app.py' }
+        }
+        stage('3. Build &amp; Tag Docker Image') {
+            steps {
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+            }
+        }
+        stage('4. Push Image to Registry') {
+            steps {
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+            }
+        }
+    }
+    post {
+        success {
+            echo "Pushed ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+        }
+    }
+}</pre></div>
+              <p class="body" style="margin-top:8px"><i>Note:</i> If <code>python</code> isn't in Jenkins PATH, use full path from <code>where python</code> (never WindowsApps alias).</p>
+            </div>
+          </div>
+
+          <ul class="proc-steps">
+            <li><span class="step-num">1</span><h4>Push 3 Files &amp; Start Local Registry (GitHub + Windows CMD)</h4><p>Push <code>app.py</code>, <code>Dockerfile</code>, and <code>Jenkinsfile</code> to the root of a <b>Public</b> GitHub repo (branch <code>main</code>).<br>
+            Start <b>Docker Desktop</b>, open <b>Windows CMD (any folder)</b>, and run:<br>
+            <code>docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</code><br>
+            Confirm <code>docker ps</code> shows <code>local-registry</code> (if it already exists, run <code>docker start local-registry</code>). Also run <code>where python</code> to see your real Python path (skip <code>WindowsApps\python.exe</code>).</p></li>
+            <li><span class="step-num">2</span><h4>Create Jenkins Pipeline Job (http://localhost:8080)</h4><p>Open <code>http://localhost:8080</code> &rarr; <b>New Item</b> &rarr; enter name &rarr; <b>Pipeline</b> &rarr; <b>Pipeline script from SCM</b> &rarr; <b>Git</b> &rarr; Repo <code>.git</code> URL &rarr; Branch <code>*/main</code> &rarr; Script Path <code>Jenkinsfile</code> &rarr; Save.</p></li>
+            <li><span class="step-num">3</span><h4>Run Pipeline &amp; Verify Registry (Jenkins + Browser + CMD)</h4><p>Click <b>Build Now</b> &rarr; all 4 stages turn green. Run <code>docker images</code> in <b>CMD</b> and open in <b>Chrome/Brave</b>:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>http://localhost:5000/v2/_catalog
+http://localhost:5000/v2/python-app/tags/list</pre></div>
+            </li>
+            <li><span class="step-num">4</span><h4>Delete &amp; Pull Back From Registry (Windows CMD)</h4><p>Delete local image in CMD and prove it pulls back cleanly from <code>localhost:5000</code>:</p>
+              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker rmi localhost:5000/python-app:1
+docker pull localhost:5000/python-app:1</pre></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: MNEMONICS -->
+<section class="section" id="mnemonics">
+  <div class="section-index">02</div>
+  <div class="wrap">
+    <div class="eyebrow">02 / Phone Memory Tricks</div>
+    <h2>Mnemonics to Write Code From Zero.</h2>
+    <p class="lead">Read these in class (11:30–1:00) so even if you blank out, you can rebuild the YAML and Java from memory.</p>
+
+    <div class="three">
+      <div class="panel yellow">
+        <div class="k">K8S TOP 4 KEYS: "A-K-M-S"</div>
+        <p class="body"><strong>All Kids Must Sleep</strong><br>
+        <code>apiVersion:</code> (<code>apps/v1</code> for Deployment, <code>v1</code> for Service)<br>
+        <code>kind:</code> (<code>Deployment</code> / <code>Service</code>)<br>
+        <code>metadata:</code> (<code>name: kd</code>)<br>
+        <code>spec:</code> (everything inside)</p>
+      </div>
+      <div class="panel mint">
+        <div class="k">DEPLOYMENT SPEC: "R-S-T &rarr; M-S &rarr; N-I-I-P"</div>
+        <p class="body"><strong>R</strong>eplicas: <code>1</code><br>
+        <strong>S</strong>elector: <code>matchLabels: app: kd</code><br>
+        <strong>T</strong>emplate: repeats <strong>M</strong>etadata (<code>labels: app: kd</code>) + <strong>S</strong>pec (<code>containers</code>)<br>
+        Container = <strong>NIIP</strong>: <strong>N</strong>ame, <strong>I</strong>mage, <strong>I</strong>magePullPolicy (<code>IfNotPresent</code>), <strong>P</strong>orts (<code>containerPort: 8080</code>)</p>
+      </div>
+      <div class="panel sky">
+        <div class="k">SERVICE SPEC: "T-S-P &rarr; P-P-T-N"</div>
+        <p class="body"><strong>T</strong>ype: <code>NodePort</code><br>
+        <strong>S</strong>elector: <code>app: kd</code> <i>(no matchLabels!)</i><br>
+        <strong>P</strong>orts = <strong>"Please Pass The Node"</strong>:<br>
+        <code>protocol: TCP</code> &bull; <code>port: 80</code> &bull; <code>targetPort: 8080</code> (<b>T</b>omcat!) &bull; <code>nodePort: 30080</code> (<b>N</b>ode browser)</p>
+      </div>
+      <div class="panel violet">
+        <div class="k">SELENIUM FLOW: "M - G - W - C - T - Q"</div>
+        <p class="body"><strong>M</strong>aximize window<br>
+        <strong>G</strong>et login URL<br>
+        <strong>W</strong>ait + sendKeys(username, password)<br>
+        <strong>C</strong>lick Sign In (<code>By.xpath</code>)<br>
+        <strong>T</strong>itle check (<code>getTitle()</code> vs <code>"IONERP"</code>)<br>
+        <strong>Q</strong>uit browser in <code>finally</code></p>
+      </div>
+      <div class="panel orange">
+        <div class="k">TERRAFORM FLOW: "I - F - V - P - A - S - D"</div>
+        <p class="body"><strong>I</strong>nit &rarr; <strong>F</strong>mt &rarr; <strong>V</strong>alidate &rarr; <strong>P</strong>lan &rarr; <strong>A</strong>pply &rarr; <strong>S</strong>tate list / Show &rarr; <strong>D</strong>estroy<br>
+        File blocks: <code>terraform</code> &rarr; <code>provider</code> (<code>npipe</code>) &rarr; <code>docker_image</code> &rarr; <code>docker_container</code> (<code>80 &rarr; 8090</code>)</p>
+      </div>
+      <div class="panel black">
+        <div class="k">JENKINS PIPELINE: "A - S - P"</div>
+        <p class="body"><code>pipeline { agent any</code><br>
+        <code>stages { stage('...') { steps { ... } } }</code><br>
+        <code>post { success { ... } failure { ... } } }</code><br>
+        Exp 7 = checkout, build, test, run.<br>
+        Exp 10 = checkout, python test, docker build, docker push.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: ERROR VAULT -->
+<section class="section" id="errors">
+  <div class="section-index">03</div>
+  <div class="wrap">
+    <div class="eyebrow">03 / Real Error Diagnostic Vault</div>
+    <h2>Exact Traps &amp; Instant Fixes.</h2>
+    <div class="warnlist">
+      <div class="warn">
+        <span class="warn-n">01</span>
+        <div><span class="tag red">SELENIUM CRASH</span><h3>Java Version Error / No Chrome in Eclipse</h3></div>
+        <div><p><b>Cause:</b> (1) Eclipse defaults new Maven projects to <code>JavaSE-1.8</code>, incompatible with Selenium 4.25/4.54. (2) PC has Brave instead of Chrome.</p><p><b>Fix:</b> Project &rarr; Properties &rarr; Java Build Path &rarr; Libraries &rarr; Edit JRE System Library &rarr; select <b>JavaSE-17</b> (or <b>JavaSE-21</b>) &rarr; Maven &rarr; Update Project (<code>Alt+F5</code>). On Brave-only PCs, wait ~20s for Selenium Manager or use <code>ChromeOptions().setBinary("C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe")</code>.</p></div>
+      </div>
+      <div class="warn">
+        <span class="warn-n">02</span>
+        <div><span class="tag orange">K8S TRAPS</span><h3><code>apiVersion not set</code> / 404 / Refused</h3></div>
+        <div><p><b>Cause:</b> (1) Forgot <code>Ctrl+S</code> before <code>kubectl apply</code>. (2) Typo <code>/usr/local.tomcat</code> (dot instead of slash) or <code>port: 80</code> instead of <code>8080</code>. (3) Docker Desktop <code>kind</code> mode didn't expose NodePort to <code>localhost</code>.</p><p><b>Fix:</b> Save files first; use <code>/usr/local/tomcat/webapps/ROOT/index.html</code> &amp; port <code>8080</code>. If rebuilding after a Dockerfile fix, bump to <code>kd:v2</code>. If Pod is Running &amp; Endpoints show IP yet browser refuses, run <code>kubectl port-forward service/kd 30080:80</code>.</p></div>
+      </div>
+      <div class="warn">
+        <span class="warn-n">03</span>
+        <div><span class="tag yellow">WEBHOOK TRAPS</span><h3>URL 128 / Pinggy <code>403 /</code> / Build Didn't Trigger</h3></div>
+        <div><p><b>Cause:</b> (1) Pasted <code>/tree/main</code> instead of <code>.git</code> URL in Jenkins. (2) Pinggy shows <code>POST 403 Forbidden /</code> because Payload URL is missing <code>/github-webhook/</code>. (3) Clicked Redeliver on already-built commit or forgot 5–6s refresh. (4) <code>java -cp .AppTest</code> missing space or <code>sum == 30</code> mismatch.</p><p><b>Fix:</b> Use <code>...repo.git</code> + <code>*/main</code>; end Payload URL with <code>/github-webhook/</code> + <code>application/json</code>; make a real commit on GitHub, wait 5–6s &amp; refresh Jenkins.</p></div>
+      </div>
+      <div class="warn">
+        <span class="warn-n">04</span>
+        <div><span class="tag violet">TERRAFORM BLOCK</span><h3>Failed to Load Plugin Schemas (.exe Blocked)</h3></div>
+        <div><p><b>Cause:</b> Windows Smart App Control blocks unsigned <code>terraform-provider-docker_v4.2.0.exe</code>.</p><p><b>Fix:</b> On lab PCs without Smart App Control it runs natively. On a personal Win11 PC, Smart App Control must be Off (or run via Linux/WSL/container without <code>npipe://</code>).</p></div>
+      </div>
+      <div class="warn">
+        <span class="warn-n">05</span>
+        <div><span class="tag sky">POSTMAN PORT</span><h3>ECONNREFUSED or 404 on Request 3</h3></div>
+        <div><p><b>Cause:</b> Mapping <code>-p 4000:4000</code> (container listens on <code>3000</code>), forgetting username <code>anilkumarbh/abh-json:1.0</code>, or forgetting <code>Body &rarr; raw &rarr; JSON</code>.</p><p><b>Fix:</b> Always run <code>-p 4000:3000</code> in CMD and match the <code>id</code> returned by POST (usually <code>2</code> on fresh container).</p></div>
+      </div>
+      <div class="warn">
+        <span class="warn-n">06</span>
+        <div><span class="tag mint">EXP 10 REGISTRY</span><h3>Push to <code>localhost:5000</code> Fails</h3></div>
+        <div><p><b>Cause:</b> Forgot to start <code>local-registry</code> container or used WindowsApps Python alias in Jenkins.</p><p><b>Fix:</b> Run <code>docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</code> in CMD first, and pass full path from <code>where python</code> + <code>app.py</code>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: VIVA -->
+<section class="section" id="viva">
+  <div class="section-index">04</div>
+  <div class="wrap">
+    <div class="eyebrow">04 / Deep Examiner &amp; ChatGPT-Style Viva Bank (64 Qs)</div>
+    <h2>Full Viva Revision Guide.</h2>
+    <p class="lead">Built for deep cross-questioning ("why did you write this line?", "what if I change X?", "compare A vs B", and real debugging traps) across all 6 IA-2 experiments.</p>
+    <div class="tab-row" id="viva-tabs">
+      <button class="tab-btn active" onclick="showVivaTab('v-tf', this)">04 / Terraform (10)</button>
+      <button class="tab-btn" onclick="showVivaTab('v-k8s', this)">05 / Kubernetes (12)</button>
+      <button class="tab-btn" onclick="showVivaTab('v-sel', this)">06 / Selenium (11)</button>
+      <button class="tab-btn" onclick="showVivaTab('v-hook', this)">07 / Webhooks (11)</button>
+      <button class="tab-btn" onclick="showVivaTab('v-post', this)">08 / Postman (10)</button>
+      <button class="tab-btn" onclick="showVivaTab('v-p10', this)">10 / Auto Docker (10)</button>
+    </div>
+
+    <div id="v-tf" class="tab-content active">
+      <div class="qa-card"><div class="q"><span class="q-num">Q01</span>What is Infrastructure as Code (IaC), and is Terraform declarative or imperative?</div><div class="ans">IaC manages and provisions infrastructure (containers, VMs, networks) using machine-readable config files instead of manual GUI/CLI clicks so setups are repeatable and version-controlled. Terraform is <b>declarative</b>: you describe the desired end state in <code>main.tf</code>, and Terraform figures out the steps to reach it.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q02</span>Why do we write <code>required_providers { docker = { source = "kreuzwerker/docker" } }</code>?</div><div class="ans">Terraform core itself doesn't know how to talk to Docker, AWS, or Kubernetes; it relies on <b>providers</b> (plugins). Since Docker isn't a HashiCorp-maintained provider, we specify the community namespace <code>kreuzwerker/docker</code> and pin version <code>~&gt; 4.2.0</code> (allows 4.2.x patches, prevents breaking 4.3+ changes).</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q03</span>What does <code>host = "npipe:////.//pipe//docker_engine"</code> mean, and when would you change it?</div><div class="ans">On Windows, Docker Desktop exposes its daemon API over a Windows <b>named pipe</b> at <code>npipe:////.//pipe//docker_engine</code>. On Linux, macOS, WSL, or inside a Linux Docker container, there is no Windows pipe—you omit <code>host</code> or use <code>unix:///var/run/docker.sock</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q04</span>How does Terraform know to pull the Nginx image BEFORE creating the container?</div><div class="ans">Through an <b>implicit dependency</b>: inside <code>docker_container.webserver</code>, we wrote <code>image = docker_image.nginx.image_id</code>. Terraform reads that reference, builds a dependency graph, and guarantees <code>docker_image.nginx</code> is created first and destroyed last.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q05</span>What does <code>keep_locally = true</code> do in <code>docker_image</code>?</div><div class="ans">When you run <code>terraform destroy</code>, Terraform removes the container, but <code>keep_locally = true</code> tells Terraform <b>not</b> to delete the downloaded <code>nginx:latest</code> image from your local Docker cache so future applies are instant.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q06</span>Explain the exact purpose of <code>init</code>, <code>fmt</code>, and <code>validate</code> before <code>plan</code>.</div><div class="ans"><code>terraform init</code> initializes the working directory, creates <code>.terraform.lock.hcl</code>, and downloads the provider plugin. <code>terraform fmt</code> auto-formats HCL indentation cleanly. <code>terraform validate</code> checks syntax, resource types, and attribute correctness offline without touching Docker.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q07</span>What is the difference between <code>terraform plan</code> and <code>terraform apply</code>?</div><div class="ans"><code>terraform plan</code> is a dry run that compares <code>main.tf</code> against <code>terraform.tfstate</code> and live Docker, printing what will be added (<code>+</code>), changed (<code>~</code>), or destroyed (<code>-</code>). <code>terraform apply</code> executes that plan after confirmation and writes the new state file.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q08</span>What is <code>terraform.tfstate</code> and what happens if you run <code>terraform apply</code> a second time with no changes?</div><div class="ans"><code>terraform.tfstate</code> is a JSON file mapping config blocks (<code>docker_container.webserver</code>) to real resource IDs. Running <code>apply</code> again with no changes reports <b>"No changes. Your infrastructure matches the configuration"</b> (idempotency). If someone manually deletes the container in Docker, Terraform detects drift and recreates it on the next <code>apply</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q09</span>What is the difference between <code>terraform state list</code> and <code>terraform show</code>?</div><div class="ans"><code>terraform state list</code> prints only the resource addresses currently tracked in state (e.g. <code>docker_image.nginx</code>, <code>docker_container.webserver</code>). <code>terraform show</code> prints every attribute and metadata value (IPs, ports, container ID, image SHA) of all tracked resources.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q10</span>Why did Windows throw <code>Failed to load plugin schemas: An Application Control policy has blocked this file</code>?</div><div class="ans">Windows 11 Smart App Control blocks unsigned community executables like <code>terraform-provider-docker_v4.2.0.exe</code> downloaded by <code>terraform init</code>. The code in <code>main.tf</code> is valid; it fails only if Windows blocks the provider binary (workaround: run on a PC without Smart App Control or run Terraform inside Linux/WSL with Docker socket).</div></div>
+    </div>
+
+    <div id="v-k8s" class="tab-content">
+      <div class="qa-card"><div class="q"><span class="q-num">Q01</span>Why do we need Kubernetes if Docker already runs containers?</div><div class="ans">Docker runs individual containers on a host, but cannot automatically restart crashed containers across nodes, scale replicas on load, maintain a stable IP when containers restart, or load-balance traffic. Kubernetes provides container <b>orchestration</b>: auto-scheduling, scaling, service discovery, load balancing, rolling updates, and self-healing.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q02</span>Explain the hierarchy: Node vs. Pod vs. ReplicaSet vs. Deployment.</div><div class="ans">A <b>Node</b> is the physical/VM worker machine. A <b>Pod</b> is the smallest deployable unit wrapping one or more containers. A <b>ReplicaSet</b> keeps a fixed number of Pod copies alive. A <b>Deployment</b> manages ReplicaSets declaratively (giving scaling, rolling updates, and rollbacks).</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q03</span>Why don't we deploy a bare Pod YAML directly in production?</div><div class="ans">A standalone Pod has no controller watching it—if the container crashes or gets deleted, it disappears permanently. Wrapping it inside a <code>Deployment</code> ensures Kubernetes continuously maintains the desired <code>replicas</code> count.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q04</span>Why is <code>apiVersion: apps/v1</code> used in <code>deployment.yml</code> while <code>Service.yml</code> uses <code>apiVersion: v1</code>?</div><div class="ans"><code>Service</code> and <code>Pod</code> belong to Kubernetes' original core API group (<code>v1</code>). Workloads like <code>Deployment</code> live under the <code>apps</code> API group (<code>apps/v1</code>). Using the wrong <code>apiVersion</code> fails schema validation on <code>kubectl apply</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q05</span>Why did we set <code>containerPort: 8080</code> and <code>targetPort: 8080</code> instead of <code>80</code>?</div><div class="ans">Our <code>Dockerfile</code> uses <code>FROM tomcat:latest</code>, and Apache Tomcat listens on port <b>8080</b> inside the container (whereas <code>httpd</code> or <code>nginx</code> listen on <code>80</code>). If <code>targetPort</code> is set to <code>80</code> on a Tomcat container, Kubernetes forwards traffic to a closed port and the browser fails to connect.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q06</span>What happens if you omit <code>imagePullPolicy: IfNotPresent</code> (or <code>Never</code>) for <code>kd:latest</code>?</div><div class="ans">When the image tag is <code>:latest</code>, Kubernetes defaults <code>imagePullPolicy</code> to <code>Always</code> and tries to download <code>kd:latest</code> from Docker Hub. Since <code>kd:latest</code> only exists locally from <code>docker build -t kd .</code>, the Pod fails with <b>ErrImagePull / ImagePullBackOff</b>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q07</span>Explain the difference between <code>port</code>, <code>targetPort</code>, and <code>nodePort</code> in <code>Service.yml</code>.</div><div class="ans"><code>nodePort</code> (<code>30080</code>, valid range <code>30000–32767</code>) opens that port on your host PC/Node so you access <code>http://localhost:30080</code>. <code>port</code> (<code>80</code>) is the virtual ClusterIP port inside Kubernetes. <code>targetPort</code> (<code>8080</code>) is the port inside the Pod's Tomcat container where traffic lands.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q08</span>What are the 3 Kubernetes Service types and why did we choose <code>NodePort</code>?</div><div class="ans"><b>ClusterIP</b> (default, internal cluster access only), <b>NodePort</b> (exposes a static port 30000–32767 on every Node's IP for external access—ideal for local Docker Desktop), and <b>LoadBalancer</b> (provisions an external cloud load balancer).</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q09</span>How does the Service actually find and load-balance across Pods?</div><div class="ans">Pod IPs are dynamic and change whenever Pods restart. The Service uses <code>selector: app: kd</code> to match every Pod carrying <code>metadata.labels.app: kd</code> (defined in <code>deployment.yml</code>'s <code>template</code>) and automatically routes requests across all matching healthy Pod IPs.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q10</span>How did we demonstrate Kubernetes self-healing in the lab?</div><div class="ans">After scaling to 2 replicas (<code>kubectl scale deployment kd --replicas=2</code>), we manually deleted a running Pod with <code>kubectl delete pod &lt;name&gt;</code>. Running <code>kubectl get pods</code> immediately showed a brand-new Pod spinning up to restore desired state = 2.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q11</span>What is the difference between <code>kubectl get endpoints kd</code> and <code>kubectl describe service kd</code>?</div><div class="ans"><code>get endpoints kd</code> shows the exact live backend Pod IP:port pairs (e.g. <code>10.1.0.x:8080, 10.1.0.y:8080</code>) connected to the Service—if it says <code>&lt;none&gt;</code>, labels don't match. <code>describe service kd</code> prints full config: Type, Selector, ClusterIP, Port, TargetPort, NodePort, and Endpoints.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q12</span>Why do we copy <code>index.html</code> to <code>/usr/local/tomcat/webapps/ROOT/</code> in Tomcat?</div><div class="ans">In Tomcat, <code>webapps/ROOT/</code> serves the root URL path (<code>http://localhost:30080/</code>). Putting files directly in <code>webapps/myfolder/</code> would require visiting <code>/myfolder/</code>, whereas <code>ROOT/</code> makes <code>index.html</code> load at <code>/</code>.</div></div>
+    </div>
+
+    <div id="v-sel" class="tab-content">
+      <div class="qa-card"><div class="q"><span class="q-num">Q01</span>What is Selenium, and what is the role of <code>WebDriver</code> vs. <code>ChromeDriver</code>?</div><div class="ans">Selenium is an open-source browser automation and end-to-end UI testing framework. <code>WebDriver</code> is the Java interface defining browser actions (<code>get</code>, <code>findElement</code>, <code>getTitle</code>), while <code>ChromeDriver</code> is the concrete class that implements it to drive Google Chrome.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q02</span>How does Selenium 4 launch Chrome without manually downloading <code>chromedriver.exe</code>?</div><div class="ans">Selenium 4.6+ includes <b>Selenium Manager</b> built in: calling <code>new ChromeDriver()</code> automatically detects your installed Chrome version, downloads/caches the matching driver binary if needed, and starts the browser.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q03</span>Why do we use Maven (<code>pom.xml</code>) for a Selenium project instead of adding JARs manually?</div><div class="ans"><code>selenium-java</code> pulls dozens of transitive JARs (Netty, Guava, HTTP clients, DevTools). Declaring one dependency in <code>pom.xml</code> makes Maven download and manage all compatible JARs into <code>~/.m2</code> automatically across every team machine.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q04</span>Why did Eclipse throw a runtime/class-loading error on first run and how did you fix it?</div><div class="ans">New Maven projects in Eclipse often default to <code>JavaSE-1.8</code>, whereas modern <code>selenium-java</code> (4.25+ / 4.54+) is compiled for Java 11+. Fixing it requires: Project &rarr; Properties &rarr; Java Build Path &rarr; Libraries &rarr; Edit <b>JRE System Library</b> to <b>JavaSE-17</b> (or JDK 21/25), matching Java Compiler compliance, then <b>Maven &rarr; Update Project</b>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q05</span>What is the difference between <code>WebDriverWait</code> (explicit wait), implicit wait, and <code>Thread.sleep()</code>?</div><div class="ans"><code>WebDriverWait(driver, Duration.ofSeconds(10))</code> is an <b>explicit wait</b>: it polls every 500ms up to 10s and proceeds the instant the element is visible (<code>ExpectedConditions.visibilityOfElementLocated</code>). <code>Thread.sleep(3000)</code> blindly pauses the thread for 3 full seconds even if the page loaded in 0.2s. Implicit wait sets a global polling timeout on all <code>findElement</code> calls.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q06</span>Compare <code>By.id("username")</code> and <code>By.xpath("//button[@type='submit' and normalize-space()='Sign In']")</code>.</div><div class="ans"><code>By.id()</code> is the fastest, cleanest locator when an element has a unique HTML <code>id</code>. When a button has no <code>id</code>, we use <code>By.xpath()</code>: <code>@type='submit'</code> matches the attribute, and <code>normalize-space()='Sign In'</code> trims extra leading/trailing spaces around the button text.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q07</span>What do <code>sendKeys()</code>, <code>click()</code>, and <code>getTitle()</code> do?</div><div class="ans"><code>sendKeys(text)</code> simulates typing characters into an input box; <code>click()</code> simulates a mouse click on a button/link; <code>getTitle()</code> fetches the current tab's HTML <code>&lt;title&gt;</code> text so we can validate whether navigation/login succeeded.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q08</span>Why do we write <code>expectedTitle.equals(actualTitle)</code> instead of <code>actualTitle.equals(expectedTitle)</code>?</div><div class="ans">Because <code>expectedTitle</code> is a known non-null string (<code>"IONERP"</code>). Calling <code>.equals()</code> on the non-null constant prevents a <code>NullPointerException</code> if <code>driver.getTitle()</code> ever returns <code>null</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q09</span>Why does the code throw <code>AssertionError</code> on mismatch and wrap everything in <code>try ... finally</code>?</div><div class="ans">Throwing <code>AssertionError</code> makes the Java program exit with a non-zero status so CI pipelines (like Jenkins) mark the test as <b>FAILED</b> rather than silently passing. Putting <code>driver.quit()</code> inside <code>finally</code> guarantees Chrome closes and doesn't leak background processes even when the test fails.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q10</span>What is the difference between <code>driver.close()</code> and <code>driver.quit()</code>?</div><div class="ans"><code>driver.close()</code> closes only the currently focused browser tab/window (leaving ChromeDriver running if multiple tabs exist). <code>driver.quit()</code> closes <b>all</b> browser windows and completely terminates the ChromeDriver process and session.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q11</span>Why did Eclipse show "Unresolved compilation problem" even after fixing a typo like <code>managr()</code>?</div><div class="ans">If the edited <code>.java</code> file isn't saved (<code>Ctrl + S</code>) or Maven dependencies weren't refreshed (<code>Alt + F5</code>), Eclipse runs the old bytecode or injects an unresolved compilation error at runtime.</div></div>
+    </div>
+
+    <div id="v-hook" class="tab-content">
+      <div class="qa-card"><div class="q"><span class="q-num">Q01</span>What is the difference between a Freestyle Job and a Declarative Pipeline (<code>Jenkinsfile</code>)?</div><div class="ans">A <b>Freestyle job</b> stores build steps only in Jenkins' UI/XML config—hard to version or reproduce. A <b>Pipeline</b> stores stages in a <code>Jenkinsfile</code> inside your Git repository ("Pipeline as Code"), giving stage visualization, Git history of build changes, and structured <code>post</code> blocks.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q02</span>Compare Poll SCM vs. GitHub Webhook (<code>GitHub hook trigger for GITScm polling</code>).</div><div class="ans"><b>Poll SCM</b> is <b>pull-based</b>: Jenkins pings GitHub on a cron schedule (e.g., <code>H/5 * * * *</code>), wasting requests and delaying builds up to 5 minutes. A <b>Webhook</b> is <b>push-based</b>: GitHub immediately sends an HTTP POST to Jenkins the instant a commit is pushed.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q03</span>Why did we need <code>pinggy.io</code> (or ngrok) for GitHub Webhooks?</div><div class="ans">Jenkins runs on your private <code>http://localhost:8080</code>, which GitHub's cloud servers cannot reach over the internet. Pinggy creates a temporary public HTTPS tunnel that forwards GitHub's webhook POST requests directly to your local port <code>8080</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q04</span>What happens if you omit <code>/github-webhook/</code> or the trailing slash in GitHub's Payload URL?</div><div class="ans">Sending webhooks to just <code>https://xyz.pinggy.link</code> hits Jenkins' login/dashboard page and returns <code>403 Forbidden</code> / <code>404</code>. Jenkins' GitHub plugin specifically listens at <code>&lt;url&gt;/github-webhook/</code> (with trailing slash) and expects Content-Type <code>application/json</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q05</span>Explain every block in the <code>Jenkinsfile</code>: <code>agent any</code>, <code>checkout scm</code>, <code>bat</code>, and <code>post</code>.</div><div class="ans"><code>agent any</code> runs the pipeline on any available executor; <code>checkout scm</code> pulls the repo/branch configured in the job; <code>bat</code> executes Windows CMD commands; <code>post { success { ... } failure { ... } }</code> runs cleanup or notifications depending on build result.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q06</span>Why does <code>bat 'java -cp .AppTest'</code> fail while <code>bat 'java -cp . AppTest'</code> succeeds?</div><div class="ans"><code>-cp .</code> sets the classpath to the current workspace folder (<code>.</code>) so Java finds compiled <code>AppTest.class</code>. Without the space, Java treats <code>.AppTest</code> as the classpath and errors with <i>"Could not find or load main class"</i>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q07</span>In <code>AppTest.java</code>, how does throwing <code>RuntimeException("Test failed.")</code> stop the Jenkins pipeline?</div><div class="ans">An uncaught exception causes the JVM to exit with a <b>non-zero exit code (1)</b>. Jenkins checks exit codes after every <code>bat</code> step: non-zero immediately marks the <code>test</code> stage red, skips <code>run application</code>, and jumps straight to <code>post { failure }</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q08</span>Why did editing <code>AppTest.java</code> locally NOT fix Jenkins when you forgot to push, and why is hardcoding <code>sum == 300</code> brittle?</div><div class="ans">Jenkins pulls code from <b>GitHub</b> via <code>checkout scm</code>, not from your local folder—unpushed edits are invisible to Jenkins. Also, hardcoding <code>sum == 30</code> or <code>300</code> breaks whenever inputs change; real projects decouple test assertions using frameworks like JUnit.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q09</span>What causes <code>ERROR: Jenkinsfile not found</code> when the file is right there on Windows?</div><div class="ans">Windows Explorer hides known file extensions by default, so saving from Notepad creates <code>Jenkinsfile.txt</code> while Jenkins looks for extensionless <code>Jenkinsfile</code> (or the files were placed in a subfolder instead of repo root).</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q10</span>What causes Jenkins build #1 to fail <i>before any stage starts</i> ("No data available" in Stage View)?</div><div class="ans">Pre-stage failure happens during SCM checkout—most commonly because Jenkins' Branch Specifier is set to <code>*/master</code> while GitHub's default branch is <code>main</code> (or vice versa), or the repo URL/Script Path is wrong.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q11</span>How do you verify a webhook delivery actually fired from GitHub?</div><div class="ans">In GitHub &rarr; Settings &rarr; Webhooks &rarr; Recent Deliveries, a green checkmark (HTTP 200) confirms delivery; in Jenkins Build Console Output, the first line reads <b>"Started by GitHub push by ..."</b>.</div></div>
+    </div>
+
+    <div id="v-post" class="tab-content">
+      <div class="qa-card"><div class="q"><span class="q-num">Q01</span>Why does <code>POST /posts</code> return <code>201</code> while <code>PUT /posts/2</code> returns <code>200</code>?</div><div class="ans"><code>201 Created</code> specifically indicates a brand-new resource was created on the server (with its new <code>id</code>). <code>200 OK</code> indicates an already-existing resource was successfully retrieved, replaced, or deleted.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q02</span>What is the exact difference between <code>PUT</code> and <code>PATCH</code>?</div><div class="ans"><code>PUT</code> replaces the <b>entire</b> resource representation (if you omit a field, it gets removed/overwritten). <code>PATCH</code> performs a <b>partial update</b>, modifying only the specific fields sent in the request body.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q03</span>Which HTTP methods are idempotent, and why is <code>POST</code> NOT idempotent?</div><div class="ans"><code>GET</code>, <code>PUT</code>, and <code>DELETE</code> are <b>idempotent</b>: calling the exact same request 1 time or 10 times leaves the server in the same final state. <code>POST</code> is <b>not idempotent</b> because each repeated call creates another new record with a new ID (id 2, 3, 4...).</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q04</span>Why does the final <code>GET /posts/2</code> return <code>404</code>, and why is a negative test useful?</div><div class="ans">Because Request 5 (<code>DELETE /posts/2</code>) removed that record. Running a negative test proves deletion truly persisted on the backend and verifies the API fails safely with <code>404 Not Found</code> instead of crashing or returning stale cached data.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q05</span>In <code>docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0</code>, explain the ports &amp; why <code>-p 4000:4000</code> fails.</div><div class="ans">Format is <code>host_port:container_port</code>. <code>4000</code> is the port opened on your Windows PC; <code>3000</code> is where <code>json-server</code> listens inside the container. Mapping <code>-p 4000:4000</code> fails because nothing listens on port 4000 inside the container.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q06</span>What do <code>pm.test</code> and <code>pm.expect</code> do in Postman's test script?</div><div class="ans"><code>pm.test("name", fn)</code> defines a named assertion case shown in Postman's <i>Test Results</i> tab (PASS/FAIL). <code>pm.expect(value).to.eql(...)</code> uses Chai BDD syntax to assert exact response status, JSON body fields, or types.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q07</span>Why does the lab run the JSON REST API inside Docker instead of installing Node/json-server on every PC?</div><div class="ans">Docker packages Node 22 Alpine, pinned <code>json-server@0.17.4</code>, and seed <code>db.json</code> into one immutable image—eliminating version mismatches (newer json-server generates string IDs instead of numeric IDs) and making setup a single <code>docker run</code> command.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q08</span>What happens to the created/deleted posts when the container is removed and started again?</div><div class="ans">Because no Docker volume is mounted, all runtime changes live in the container's ephemeral writable layer. Running <code>docker rm -f devops-api</code> and starting a fresh container resets <code>db.json</code> back to only the original seed post (<code>id: 1</code>), making <code>id: 2</code> available again.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q09</span>Why does <code>POST /posts</code> save an empty body or fail if you forget <code>Body &rarr; raw &rarr; JSON</code>?</div><div class="ans">Without selecting <b>JSON</b>, Postman sends the request with <code>Content-Type: text/plain</code>, so <code>json-server</code>'s JSON body parser ignores the payload and saves an empty object with only an auto-generated <code>id</code>.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q10</span>How do you debug <code>ECONNREFUSED</code> or port conflict on 4000 in Windows?</div><div class="ans">Run <code>docker ps</code> (and <code>docker logs devops-api</code>) to verify the container is up on <code>0.0.0.0:4000-&gt;3000/tcp</code>. If port 4000 is already occupied, check <code>netstat -ano | findstr :4000</code> or map another host port like <code>-p 5000:3000</code>.</div></div>
+    </div>
+
+    <div id="v-p10" class="tab-content">
+      <div class="qa-card"><div class="q"><span class="q-num">Q01</span>What does "Automated Docker Image Lifecycle" mean in Experiment 10?</div><div class="ans">It automates every stage of a container image from source code to storage: Git checkout &rarr; run/test app &rarr; <code>docker build</code> &amp; tag with build number &rarr; <code>docker push</code> to a registry &rarr; pull/deploy or clean up local intermediate images.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q02</span>What is <code>registry:2</code>, and why run it on <code>localhost:5000</code> instead of Docker Hub?</div><div class="ans"><code>registry:2</code> is Docker's official open-source private registry container (default port 5000). Running it locally gives fast, offline-capable image storage and versioning inside CI/CD without needing Docker Hub credentials or internet uploads on every build.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q03</span>Explain every flag in <code>docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</code>.</div><div class="ans"><code>-d</code> runs detached in background; <code>-p 5000:5000</code> exposes registry API on localhost:5000; <code>--restart=always</code> auto-starts the registry whenever Docker Desktop restarts; <code>--name local-registry</code> assigns a fixed name; <code>registry:2</code> is the image.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q04</span>Why do we tag the image as <code>localhost:5000/python-app:${BUILD_NUMBER}</code>?</div><div class="ans">Docker uses the prefix before the first slash (<code>localhost:5000</code>) to know <b>which registry</b> to push to (otherwise it defaults to Docker Hub). Adding <code>:${BUILD_NUMBER}</code> (Jenkins' auto-incrementing 1, 2, 3...) gives immutable versioned tags so builds don't overwrite each other.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q05</span>Explain the 4 lines in the Python <code>Dockerfile</code>.</div><div class="ans"><code>FROM python:3.11-slim</code> picks a lightweight Python base image; <code>WORKDIR /app</code> sets/creates the working directory inside the container; <code>COPY app.py .</code> copies our script into <code>/app</code>; <code>CMD ["python", "app.py"]</code> defines the default startup command when the container runs.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q06</span>Why did Stage 2 use <code>where python</code>'s full path instead of just <code>python</code> on some Windows lab PCs?</div><div class="ans">Jenkins runs as a Windows service under a system account whose <code>PATH</code> often lacks user-installed Python or hits the stub <code>WindowsApps\python.exe</code> alias. Using the exact <code>Programs\Python\Python3xx\python.exe</code> path (plus <code>app.py</code>) guarantees Stage 2 executes reliably.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q07</span>How do you verify via HTTP API/browser that the image actually reached the registry?</div><div class="ans">Open <code>http://localhost:5000/v2/_catalog</code> to confirm <code>{"repositories":["python-app"]}</code>, and <code>http://localhost:5000/v2/python-app/tags/list</code> to list all pushed tags (e.g. <code>["1","2","3"]</code>).</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q08</span>How do you prove the registry works end-to-end after the pipeline finishes?</div><div class="ans">Delete the local image using <code>docker rmi localhost:5000/python-app:1</code>, verify it's gone in <code>docker images</code>, then run <code>docker pull localhost:5000/python-app:1</code>—it downloads back cleanly from your local registry.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q09</span>What does a <code>post { always { bat "docker rmi ... || exit 0" } }</code> block do and why <code>|| exit 0</code>?</div><div class="ans"><code>post { always }</code> runs regardless of build pass/fail to clean up local build images and save disk space. <code>|| exit 0</code> ensures the cleanup step doesn't fail the pipeline if the image wasn't created or was already removed.</div></div>
+      <div class="qa-card"><div class="q"><span class="q-num">Q10</span>Why does Docker treat <code>localhost:5000</code> differently from remote HTTP registries?</div><div class="ans">Docker requires HTTPS by default for remote registries, but explicitly whitelists <code>localhost</code> / <code>127.0.0.1</code> as an allowed insecure/local registry—so pushing to <code>localhost:5000</code> works out of the box without TLS certificates.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: INTERACTIVE PHONE QUIZ -->
+<section class="section" id="quiz">
+  <div class="section-index">05</div>
+  <div class="wrap">
+    <div class="eyebrow">05 / In-Class Phone Practice</div>
+    <h2>Tap-to-Check Exam Quiz (12 Qs).</h2>
+    <p class="lead">Designed for your 11:30–1:00 PM class revision on your phone. Tap an option to check immediately.</p>
+    <div id="quiz-root"></div>
+  </div>
+</section>
+
+<!-- SECTION 06: CHEAT SHEET -->
+<section class="section" id="cheat">
+  <div class="section-index">06</div>
+  <div class="wrap">
+    <div class="eyebrow">06 / 60-Second Exam Cheat-Sheet</div>
+    <h2>Final Look Before 1:00 PM.</h2>
+    <div class="three">
+      <div class="panel">
+        <div class="k">04 / TERRAFORM</div>
+        <p class="body"><code>main.tf</code> &rarr; <code>host = "npipe:////.//pipe//docker_engine"</code><br><code>keep_locally = true</code><br><code>internal=80, external=8090</code><br><code>init &rarr; fmt &rarr; validate &rarr; plan &rarr; apply &rarr; state list &rarr; destroy</code></p>
+      </div>
+      <div class="panel">
+        <div class="k">05 / KUBERNETES</div>
+        <p class="body">Tomcat = <b>8080</b>!<br><code>imagePullPolicy: IfNotPresent</code><br><code>nodePort: 30080</code> &rarr; <code>port: 80</code> &rarr; <code>targetPort: 8080</code><br><code>kubectl apply -f</code>, <code>scale --replicas=5</code>, <code>delete pod</code>, <code>get endpoints kd</code></p>
+      </div>
+      <div class="panel">
+        <div class="k">06 / SELENIUM</div>
+        <p class="body">Maven: <code>selenium-java</code><br>JRE Fix: <b>1.8 &rarr; 17 / 21</b> + <code>Alt+F5</code><br><code>WebDriverWait(driver, Duration.ofSeconds(10))</code><br><code>By.id("username")</code>, <code>By.xpath(...)</code>, <code>getTitle()</code>, <code>driver.quit()</code></p>
+      </div>
+      <div class="panel">
+        <div class="k">07 / WEBHOOKS</div>
+        <p class="body"><code>Jenkinsfile</code> (no <code>.txt</code>)<br><code>java -cp . AppTest</code> (space!)<br>Trigger: <b>GitHub hook trigger</b><br>Pinggy URL + <code>/github-webhook/</code> + <code>application/json</code></p>
+      </div>
+      <div class="panel">
+        <div class="k">08 / POSTMAN</div>
+        <p class="body"><code>docker pull anilkumarbh/abh-json:1.0</code><br><code>docker run -d --name devops-api -p 4000:3000 ...</code><br>6 calls: POST(201), GET(200), GET/2(200), PUT/2(200), DEL/2(200), GET/2(404)</p>
+      </div>
+      <div class="panel">
+        <div class="k">10 / AUTO DOCKER</div>
+        <p class="body"><code>docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</code><br>Tag: <code>localhost:5000/app:${BUILD_NUMBER}</code><br>Check: <code>localhost:5000/v2/_catalog</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <b>DEVOPS LAB IA-2 (BISDL506)</b>
+    <span>ALL 6 EXPERIMENTS — READY FOR 1:00 PM</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const progress = document.getElementById('progress');
+  const links = [...document.querySelectorAll('.nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let raf = false;
+  function update(){
+    const d = document.documentElement;
+    const range = Math.max(1, d.scrollHeight - d.clientHeight);
+    progress.style.width = (100 * window.scrollY / range) + '%';
+    let current = sections[0];
+    for(const s of sections){ if(s.getBoundingClientRect().top < 170) current = s; }
+    links.forEach(a => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
+    raf = false;
+  }
+  window.addEventListener('scroll', () => { if(!raf){ requestAnimationFrame(update); raf = true; } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+
+function showProcTab(id, btn){
+  document.querySelectorAll('#procedures .tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('#procedures .tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+function jumpToProc(id, idx){
+  const btns = document.querySelectorAll('#procedures .tab-btn');
+  showProcTab(id, btns[idx]);
+}
+function showVivaTab(id, btn){
+  document.querySelectorAll('#viva .tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('#viva .tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+function copyCode(btn){
+  const code = btn.nextElementSibling.innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = old, 1200);
+  });
+}
+
+const QUIZ = [
+  {
+    q: '1. [Kubernetes] When using FROM tomcat:latest, what must containerPort and targetPort be set to?',
+    opts: ['80', '8080', '30080', '4000'],
+    ans: 1,
+    exp: 'Tomcat listens on port 8080 inside the container (httpd/nginx use 80). nodePort 30080 maps externally to targetPort 8080.'
+  },
+  {
+    q: '2. [Kubernetes] Why do we add imagePullPolicy: IfNotPresent in deployment.yml?',
+    opts: ['To force deleting old Pods', 'To use our local docker-built image instead of pulling from Docker Hub', 'To enable NodePort routing', 'To scale replicas to 5'],
+    ans: 1,
+    exp: 'Without IfNotPresent (or Never), Kubernetes tries to download kd:latest from Docker Hub and fails with ImagePullBackOff.'
+  },
+  {
+    q: '3. [Kubernetes] Which field exists inside Deployment selector that does NOT exist in Service selector?',
+    opts: ['app: kd', 'matchLabels', 'metadata', 'protocol: TCP'],
+    ans: 1,
+    exp: 'Deployment uses selector: matchLabels: app: kd, whereas Service uses selector: app: kd directly.'
+  },
+  {
+    q: '4. [Selenium] What fixes the runtime/class-loading error right after creating a Maven Selenium project in Eclipse?',
+    opts: ['Renaming class to Main', 'Changing JRE System Library from JavaSE-1.8 to JavaSE-17+ and updating Maven', 'Removing pom.xml', 'Changing Chrome to Firefox'],
+    ans: 1,
+    exp: 'Selenium 4.25+/4.54+ requires Java 11/17+, while Eclipse defaults new projects to JavaSE-1.8.'
+  },
+  {
+    q: '5. [Selenium] Which block guarantees Chrome closes even if the title assertion throws AssertionError?',
+    opts: ['catch (Exception e)', 'try', 'finally { driver.quit(); }', 'Thread.sleep(3000)'],
+    ans: 2,
+    exp: 'finally always executes regardless of whether the assertion passes or throws an error.'
+  },
+  {
+    q: '6. [Webhooks] Which exact suffix MUST be added to the Pinggy URL in GitHub Webhooks Payload URL?',
+    opts: ['/jenkins/', '/webhook', '/github-webhook/', '/scm-poll/'],
+    ans: 2,
+    exp: 'Jenkins GitHub plugin listens specifically at <url>/github-webhook/ with trailing slash and Content-Type application/json.'
+  },
+  {
+    q: '7. [Webhooks] Why does bat "java -cp .AppTest" fail in a Jenkinsfile?',
+    opts: ['Missing space after dot (. AppTest)', 'Wrong Java version', 'Needs javac instead', 'Missing .txt extension'],
+    ans: 0,
+    exp: 'Without the space, Java treats ".AppTest" as the classpath with no class name. It must be java -cp . AppTest.'
+  },
+  {
+    q: '8. [Terraform] Which provider host string lets Terraform talk to Docker Desktop on Windows?',
+    opts: ['unix:///var/run/docker.sock', 'npipe:////.//pipe//docker_engine', 'http://localhost:8090', 'tcp://127.0.0.1:2375'],
+    ans: 1,
+    exp: 'Windows Docker Desktop exposes a named pipe at npipe:////.//pipe//docker_engine.'
+  },
+  {
+    q: '9. [Terraform] Which command shows a dry-run preview without modifying containers?',
+    opts: ['terraform init', 'terraform validate', 'terraform plan', 'terraform show'],
+    ans: 2,
+    exp: 'terraform plan compares main.tf against terraform.tfstate and prints planned changes without applying them.'
+  },
+  {
+    q: '10. [Postman] Why did -p 4000:4000 fail while -p 4000:3000 worked for anilkumarbh/abh-json:1.0?',
+    opts: ['Port 4000 is blocked by Jenkins', 'json-server inside the container always listens on 3000', 'Postman only supports port 3000', 'Docker requires matching ports'],
+    ans: 1,
+    exp: 'Host port is 4000 (left), container port where json-server listens is 3000 (right).'
+  },
+  {
+    q: '11. [Postman] What HTTP status codes are expected for POST /posts and GET /posts/2 after DELETE?',
+    opts: ['200 and 200', '201 and 404', '204 and 500', '201 and 400'],
+    ans: 1,
+    exp: 'POST creates a resource -> 201 Created; GET on a deleted ID -> 404 Not Found (negative test).'
+  },
+  {
+    q: '12. [Exp 10] Which URL verifies pushed image tags in your local Docker registry?',
+    opts: ['http://localhost:8080/v2/_catalog', 'http://localhost:5000/v2/python-app/tags/list', 'http://localhost:30080/tags', 'http://localhost:4000/posts'],
+    ans: 1,
+    exp: 'Local registry:2 runs on port 5000 and exposes /v2/_catalog and /v2/<image>/tags/list.'
+  }
+];
+
+const qRoot = document.getElementById('quiz-root');
+QUIZ.forEach((item, qi) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  const qEl = document.createElement('div');
+  qEl.className = 'quiz-q';
+  qEl.textContent = item.q;
+  const optsEl = document.createElement('div');
+  optsEl.className = 'quiz-opts';
+  const expEl = document.createElement('div');
+  expEl.className = 'quiz-exp';
+  expEl.textContent = item.exp;
+
+  item.opts.forEach((txt, oi) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = txt;
+    b.onclick = () => {
+      [...optsEl.children].forEach((btn, idx) => {
+        btn.classList.remove('right', 'wrong');
+        if(idx === item.ans) btn.classList.add('right');
+      });
+      if(oi !== item.ans) b.classList.add('wrong');
+      expEl.classList.add('show');
+    };
+    optsEl.appendChild(b);
+  });
+  card.append(qEl, optsEl, expEl);
+  qRoot.appendChild(card);
+});
+</script>
+</body>
+</html>
