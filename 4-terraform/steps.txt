@@ -1,0 +1,11 @@
+# Experiment 04: Terraform + Docker (Windows)
+# Run inside folder containing main.tf (Docker Desktop must be running)
+
+1. terraform init
+2. terraform fmt
+3. terraform validate
+4. terraform plan
+5. terraform apply      # type yes -> open http://localhost:8090
+6. terraform state list
+7. terraform show
+8. terraform destroy
