@@ -242,12 +242,12 @@ code{background:rgba(0,0,0,.07);padding:2px 5px;border-radius:2px;font-size:.92e
     <p class="lead">Tap any experiment below. Write the exact steps + code for your write-up, and follow the commands step-by-step on your laptop.</p>
 
     <div class="tab-row" id="proc-tabs">
-      <button class="tab-btn active" onclick="showProcTab('proc-exp4', this)">04 / Terraform</button>
-      <button class="tab-btn" onclick="showProcTab('proc-exp5', this)">05 / Kubernetes</button>
-      <button class="tab-btn" onclick="showProcTab('proc-exp6', this)">06 / Selenium</button>
-      <button class="tab-btn" onclick="showProcTab('proc-exp7', this)">07 / Webhooks</button>
-      <button class="tab-btn" onclick="showProcTab('proc-exp8', this)">08 / Postman</button>
-      <button class="tab-btn" onclick="showProcTab('proc-exp10', this)">10 / Auto Docker</button>
+      <button type="button" class="tab-btn active" onclick="showProcTab('proc-exp4', this)">04 / Terraform</button>
+      <button type="button" class="tab-btn" onclick="showProcTab('proc-exp5', this)">05 / Kubernetes</button>
+      <button type="button" class="tab-btn" onclick="showProcTab('proc-exp6', this)">06 / Selenium</button>
+      <button type="button" class="tab-btn" onclick="showProcTab('proc-exp7', this)">07 / Webhooks</button>
+      <button type="button" class="tab-btn" onclick="showProcTab('proc-exp8', this)">08 / Postman</button>
+      <button type="button" class="tab-btn" onclick="showProcTab('proc-exp10', this)">10 / Auto Docker</button>
     </div>
 
     <!-- EXP 4: TERRAFORM -->
@@ -261,7 +261,7 @@ code{background:rgba(0,0,0,.07);padding:2px 5px;border-radius:2px;font-size:.92e
           <div class="two">
             <div class="panel yellow">
               <div class="k">MAIN.TF (COMPLETE CONFIGURATION)</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform {
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform {
   required_providers {
     docker = {
       source  = "kreuzwerker/docker"
@@ -292,7 +292,7 @@ resource "docker_container" "webserver" {
             </div>
             <div class="panel sky">
               <div class="k">7 TERRAFORM LIFECYCLE COMMANDS</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform init
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform init
 terraform fmt
 terraform validate
 terraform plan
@@ -308,19 +308,19 @@ terraform destroy</pre></div>
             <li><span class="step-num">1</span><h4>Start Docker Desktop (Windows App)</h4><p>Open <b>Docker Desktop</b> from Start Menu and wait until bottom-left shows <b>Engine running</b> (green). Keep it open throughout.</p></li>
             <li><span class="step-num">2</span><h4>Create Desktop\terraform &amp; main.tf (VS Code)</h4><p>On <b>Desktop</b> create folder <code>terraform</code> &rarr; click File Explorer address bar, type <code>cmd</code>, run <code>code .</code> &rarr; inside VS Code Explorer create <code>main.tf</code> (enable File name extensions so it is NOT <code>main.tf.txt</code>) &rarr; paste code &rarr; save (<code>Ctrl + S</code>).</p></li>
             <li><span class="step-num">3</span><h4>Initialize &amp; Validate (VS Code Terminal inside Desktop\terraform)</h4><p>Open Terminal inside VS Code (<code>Ctrl + ~</code>, confirm prompt is inside <code>...\terraform&gt;</code>) and run:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform init
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform init
 terraform fmt
 terraform validate</pre></div>
               <p><i>(Downloads the <code>kreuzwerker/docker</code> provider and validates syntax.)</i></p>
             </li>
             <li><span class="step-num">4</span><h4>Plan &amp; Apply Infrastructure (Same Terminal)</h4><p>Run <code>terraform plan</code> to preview resources, then create the Nginx container:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform plan
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform plan
 terraform apply</pre></div>
               <p>Type <code>yes</code> and press Enter.</p>
             </li>
             <li><span class="step-num">5</span><h4>Verify Container &amp; Browser (Docker Desktop + Chrome)</h4><p>Open Chrome/Brave &rarr; go to <code>http://localhost:8090</code> &rarr; <b>Welcome to nginx!</b> loads. Also check <b>Docker Desktop &rarr; Containers</b> &rarr; <code>terraform-nginx</code> is Running.</p></li>
             <li><span class="step-num">6</span><h4>Inspect State &amp; Destroy (Same Terminal)</h4><p>Inspect Terraform state and tear down cleanly:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform state list
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>terraform state list
 terraform show
 terraform destroy</pre></div>
             </li>
@@ -340,10 +340,10 @@ terraform destroy</pre></div>
           <div class="two">
             <div class="panel mint">
               <div class="k">DOCKERFILE + INDEX.HTML</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>FROM tomcat:latest
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>FROM tomcat:latest
 COPY index.html /usr/local/tomcat/webapps/ROOT/index.html</pre></div>
               <p class="body" style="margin:8px 0 4px"><b>index.html:</b></p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>&lt;!DOCTYPE html&gt;
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>&lt;!DOCTYPE html&gt;
 &lt;html&gt;
 &lt;body&gt;&lt;h1&gt;Hello World&lt;/h1&gt;&lt;/body&gt;
 &lt;/html&gt;</pre></div>
@@ -351,7 +351,7 @@ COPY index.html /usr/local/tomcat/webapps/ROOT/index.html</pre></div>
             </div>
             <div class="panel yellow">
               <div class="k">SERVICE.YML (AKMS &rarr; TSP &rarr; PPTN)</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>apiVersion: v1
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>apiVersion: v1
 kind: Service
 metadata:
   name: kd
@@ -370,7 +370,7 @@ spec:
 
           <div class="panel sky" style="margin-top:14px">
             <div class="k">DEPLOYMENT.YML (AKMS &rarr; RST &rarr; MS &rarr; NIIP)</div>
-            <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>apiVersion: apps/v1
+            <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: kd
@@ -399,12 +399,12 @@ spec:
             <li><span class="step-num">1</span><h4>Start Docker Desktop &amp; Enable Kubernetes</h4><p>Open <b>Docker Desktop</b> &rarr; Settings &rarr; Kubernetes &rarr; check <b>Enable Kubernetes</b> &rarr; Apply &amp; Restart. Wait until both Docker Engine &amp; Kubernetes show green at bottom-left.</p></li>
             <li><span class="step-num">2</span><h4>Create Folder &amp; 4 Files (VS Code)</h4><p>Create folder (e.g. <code>Desktop\kubernetes</code>) &rarr; click address bar, type <code>cmd</code>, run <code>code .</code> &rarr; create <code>Dockerfile</code> (no extension), <code>index.html</code>, <code>deployment.yml</code>, and <code>service.yml</code> inside that folder &rarr; <b>Save all (<code>Ctrl + S</code>)</b>! <i>(Double-check <code>/usr/local/tomcat/...</code> uses slashes, NOT a dot!)</i></p></li>
             <li><span class="step-num">3</span><h4>Verify Node &amp; Build Image (CMD inside Desktop\kubernetes)</h4><p>Open Terminal/CMD inside your Kubernetes folder and run:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl get nodes
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl get nodes
 docker build -t kd .</pre></div>
               <p><i>(Confirm <code>docker-desktop</code> / <code>desktop-control-plane</code> shows <code>Ready</code>, and don't omit the trailing <code>.</code>)</i></p>
             </li>
             <li><span class="step-num">4</span><h4>Apply Deployment &amp; Service (Same Terminal)</h4><p>Run in order:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl apply -f deployment.yml
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl apply -f deployment.yml
 kubectl get deployments
 kubectl get pods
 kubectl apply -f service.yml
@@ -413,13 +413,13 @@ kubectl get services</pre></div>
               <i>(Backup ONLY if your PC uses kind-mode Docker Desktop &amp; browser says <code>ERR_CONNECTION_REFUSED</code> even while Pod is <code>1/1 Running</code>: open a 2nd CMD and keep <code>kubectl port-forward service/kd 30080:80</code> running while viewing.)</i></p>
             </li>
             <li><span class="step-num">5</span><h4>Scale Replicas (5 &rarr; 2) (CMD inside Desktop\kubernetes)</h4><p>Scale up to 5 Pods and back down to 2:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl scale deployment kd --replicas=5
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl scale deployment kd --replicas=5
 kubectl get pods
 kubectl scale deployment kd --replicas=2
 kubectl get pods</pre></div>
             </li>
             <li><span class="step-num">6</span><h4>Test Self-Healing &amp; Inspect Endpoints (Same Terminal)</h4><p>Copy one <b><code>Running</code></b> Pod name (NOT a <code>Terminating</code> one!) from <code>kubectl get pods</code>, delete it, then verify a replacement Pod auto-starts + check endpoints:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl delete pod &lt;running-pod-name&gt;
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>kubectl delete pod &lt;running-pod-name&gt;
 kubectl get pods
 kubectl get endpoints kd
 kubectl describe service kd</pre></div>
@@ -440,7 +440,7 @@ kubectl describe service kd</pre></div>
           <div class="two">
             <div class="panel violet">
               <div class="k">POM.XML DEPENDENCY</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>&lt;dependency&gt;
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>&lt;dependency&gt;
     &lt;groupId&gt;org.seleniumhq.selenium&lt;/groupId&gt;
     &lt;artifactId&gt;selenium-java&lt;/artifactId&gt;
     &lt;version&gt;4.25.0&lt;/version&gt;
@@ -456,7 +456,7 @@ kubectl describe service kd</pre></div>
 
           <div class="panel sky" style="margin-top:14px">
             <div class="k">SRC/MAIN/JAVA/AFT/IONCUDOS.JAVA</div>
-            <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>package AFT;
+            <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>package AFT;
 
 import java.time.Duration;
 import org.openqa.selenium.By;
@@ -517,13 +517,13 @@ public class ioncudos {
           <div class="two">
             <div class="panel orange">
               <div class="k">APP.JAVA &amp; APPTEST.JAVA</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// App.java
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// App.java
 public class App {
     public static void main(String[] args) {
         System.out.println("java application running successfully");
     }
 }</pre></div>
-              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// AppTest.java
+              <div class="code-wrap" style="margin-top:8px"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>// AppTest.java
 public class AppTest {
     public static void main(String[] args) {
         int a = 10, b = 20, sum = a + b;
@@ -538,7 +538,7 @@ public class AppTest {
             </div>
             <div class="panel yellow">
               <div class="k">JENKINSFILE (NO .TXT EXTENSION!)</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pipeline {
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pipeline {
     agent any
     stages {
         stage('checkout') {
@@ -591,7 +591,7 @@ public class AppTest {
           <div class="two">
             <div class="panel sky">
               <div class="k">STEP 1 &amp; 2: PULL &amp; RUN API ON PORT 4000 (CMD)</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
 docker images
 
 docker rm -f devops-api
@@ -616,12 +616,12 @@ docker ps</pre></div>
 
           <ul class="proc-steps">
             <li><span class="step-num">1</span><h4>Pull the API Image (Windows CMD — Any Folder)</h4><p>Start <b>Docker Desktop</b>. Open <b>Windows Command Prompt (<code>cmd</code>)</b> in any folder and run:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker pull anilkumarbh/abh-json:1.0
 docker images</pre></div>
               <p><i>(Always include <code>anilkumarbh/</code>; without it Docker says <code>pull access denied</code>.)</i></p>
             </li>
             <li><span class="step-num">2</span><h4>Run the API on Port 4000 (Same CMD)</h4><p>Remove any old stopped <code>devops-api</code> container, start it on host port <code>4000</code> &rarr; container port <code>3000</code>, and check status:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker rm -f devops-api
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker rm -f devops-api
 docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
 docker ps</pre></div>
               <p>Verify in browser: open <code>http://localhost:4000/posts</code> (shows 1 post with <code>"id": 1</code>). Right-hand port MUST stay <code>3000</code>.</p>
@@ -634,7 +634,7 @@ docker ps</pre></div>
               <div class="two" style="margin-top:8px">
                 <div class="panel">
                   <div class="k">BODY &rarr; RAW &rarr; JSON</div>
-                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
+                  <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
   "title": "DevOps Lab Exam",
   "body": "Testing POST via Docker",
   "userId": 1
@@ -642,7 +642,7 @@ docker ps</pre></div>
                 </div>
                 <div class="panel mint">
                   <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
-                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 201", () =&gt; {
+                  <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 201", () =&gt; {
   pm.response.to.have.status(201);
 });
 
@@ -657,7 +657,7 @@ pm.test("Check Title", () =&gt; {
               <p><b>Method &amp; URL:</b> <code>GET</code> &rarr; <code>http://localhost:4000/posts</code> &bull; <b>Body:</b> None</p>
               <div class="panel mint" style="margin-top:8px">
                 <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
-                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+                <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
   pm.response.to.have.status(200);
 });</pre></div>
               </div>
@@ -666,7 +666,7 @@ pm.test("Check Title", () =&gt; {
               <p><b>Method &amp; URL:</b> <code>GET</code> &rarr; <code>http://localhost:4000/posts/2</code> &bull; <b>Body:</b> None</p>
               <div class="panel mint" style="margin-top:8px">
                 <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
-                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+                <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
   pm.response.to.have.status(200);
 });
 
@@ -680,7 +680,7 @@ pm.test("Check Title", () =&gt; {
               <div class="two" style="margin-top:8px">
                 <div class="panel">
                   <div class="k">BODY &rarr; RAW &rarr; JSON</div>
-                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
+                  <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>{
   "title": "Updated Local Post",
   "body": "Updated via PUT",
   "userId": 1
@@ -688,7 +688,7 @@ pm.test("Check Title", () =&gt; {
                 </div>
                 <div class="panel mint">
                   <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
-                  <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+                  <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
   pm.response.to.have.status(200);
 });
 
@@ -702,7 +702,7 @@ pm.test("Check Update", () =&gt; {
               <p><b>Method &amp; URL:</b> <code>DELETE</code> &rarr; <code>http://localhost:4000/posts/2</code> &bull; <b>Body:</b> None</p>
               <div class="panel mint" style="margin-top:8px">
                 <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
-                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
+                <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 200", () =&gt; {
   pm.response.to.have.status(200);
 });</pre></div>
               </div>
@@ -711,7 +711,7 @@ pm.test("Check Update", () =&gt; {
               <p><b>Method &amp; URL:</b> <code>GET</code> &rarr; <code>http://localhost:4000/posts/2</code> &bull; <b>Body:</b> None</p>
               <div class="panel mint" style="margin-top:8px">
                 <div class="k">TESTS / SCRIPTS &rarr; POST-RESPONSE</div>
-                <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 404", () =&gt; {
+                <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pm.test("Status 404", () =&gt; {
   pm.response.to.have.status(404);
 });</pre></div>
               </div>
@@ -733,18 +733,18 @@ pm.test("Check Update", () =&gt; {
           <div class="two">
             <div class="panel yellow">
               <div class="k">APP.PY + DOCKERFILE + REGISTRY CMD</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre># app.py
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre># app.py
 print("Hello from Automated Docker Lifecycle")</pre></div>
-              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre># Dockerfile
+              <div class="code-wrap" style="margin-top:8px"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre># Dockerfile
 FROM python:3.11-slim
 WORKDIR /app
 COPY app.py .
 CMD ["python", "app.py"]</pre></div>
-              <div class="code-wrap" style="margin-top:8px"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker start local-registry || docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</pre></div>
+              <div class="code-wrap" style="margin-top:8px"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker start local-registry || docker run -d -p 5000:5000 --restart=always --name local-registry registry:2</pre></div>
             </div>
             <div class="panel mint">
               <div class="k">JENKINSFILE (BUILD + TAG + PUSH)</div>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pipeline {
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>pipeline {
     agent any
     environment {
         REGISTRY = "localhost:5000"
@@ -785,11 +785,11 @@ CMD ["python", "app.py"]</pre></div>
             Confirm <code>docker ps</code> shows <code>local-registry</code> (if it already exists, run <code>docker start local-registry</code>). Also run <code>where python</code> to see your real Python path (skip <code>WindowsApps\python.exe</code>).</p></li>
             <li><span class="step-num">2</span><h4>Create Jenkins Pipeline Job (http://localhost:8080)</h4><p>Open <code>http://localhost:8080</code> &rarr; <b>New Item</b> &rarr; enter name &rarr; <b>Pipeline</b> &rarr; <b>Pipeline script from SCM</b> &rarr; <b>Git</b> &rarr; Repo <code>.git</code> URL &rarr; Branch <code>*/main</code> &rarr; Script Path <code>Jenkinsfile</code> &rarr; Save.</p></li>
             <li><span class="step-num">3</span><h4>Run Pipeline &amp; Verify Registry (Jenkins + Browser + CMD)</h4><p>Click <b>Build Now</b> &rarr; all 4 stages turn green. Run <code>docker images</code> in <b>CMD</b> and open in <b>Chrome/Brave</b>:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>http://localhost:5000/v2/_catalog
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>http://localhost:5000/v2/_catalog
 http://localhost:5000/v2/python-app/tags/list</pre></div>
             </li>
             <li><span class="step-num">4</span><h4>Delete &amp; Pull Back From Registry (Windows CMD)</h4><p>Delete local image in CMD and prove it pulls back cleanly from <code>localhost:5000</code>:</p>
-              <div class="code-wrap"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker rmi localhost:5000/python-app:1
+              <div class="code-wrap"><button type="button" class="copy-btn" onclick="copyCode(this)">Copy</button><pre>docker rmi localhost:5000/python-app:1
 docker pull localhost:5000/python-app:1</pre></div>
             </li>
           </ul>
@@ -905,12 +905,12 @@ docker pull localhost:5000/python-app:1</pre></div>
     <h2>Full Viva Revision Guide.</h2>
     <p class="lead">Built for deep cross-questioning ("why did you write this line?", "what if I change X?", "compare A vs B", and real debugging traps) across all 6 IA-2 experiments.</p>
     <div class="tab-row" id="viva-tabs">
-      <button class="tab-btn active" onclick="showVivaTab('v-tf', this)">04 / Terraform (10)</button>
-      <button class="tab-btn" onclick="showVivaTab('v-k8s', this)">05 / Kubernetes (12)</button>
-      <button class="tab-btn" onclick="showVivaTab('v-sel', this)">06 / Selenium (11)</button>
-      <button class="tab-btn" onclick="showVivaTab('v-hook', this)">07 / Webhooks (11)</button>
-      <button class="tab-btn" onclick="showVivaTab('v-post', this)">08 / Postman (10)</button>
-      <button class="tab-btn" onclick="showVivaTab('v-p10', this)">10 / Auto Docker (10)</button>
+      <button type="button" class="tab-btn active" onclick="showVivaTab('v-tf', this)">04 / Terraform (10)</button>
+      <button type="button" class="tab-btn" onclick="showVivaTab('v-k8s', this)">05 / Kubernetes (12)</button>
+      <button type="button" class="tab-btn" onclick="showVivaTab('v-sel', this)">06 / Selenium (11)</button>
+      <button type="button" class="tab-btn" onclick="showVivaTab('v-hook', this)">07 / Webhooks (11)</button>
+      <button type="button" class="tab-btn" onclick="showVivaTab('v-post', this)">08 / Postman (10)</button>
+      <button type="button" class="tab-btn" onclick="showVivaTab('v-p10', this)">10 / Auto Docker (10)</button>
     </div>
 
     <div id="v-tf" class="tab-content active">
@@ -1088,13 +1088,42 @@ function showVivaTab(id, btn){
   document.getElementById(id).classList.add('active');
   if(btn) btn.classList.add('active');
 }
+function setCopyFeedback(btn, label){
+  const old = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = old;
+  btn.textContent = label;
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => { btn.textContent = old; }, 1200);
+}
+function fallbackCopyText(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
 function copyCode(btn){
-  const code = btn.nextElementSibling.innerText;
-  navigator.clipboard.writeText(code).then(() => {
-    const old = btn.textContent;
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = old, 1200);
-  });
+  const codeEl = btn && btn.nextElementSibling;
+  if(!codeEl) return;
+  const code = codeEl.innerText;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(code)
+      .then(() => setCopyFeedback(btn, 'Copied!'))
+      .catch(() => setCopyFeedback(btn, fallbackCopyText(code) ? 'Copied!' : 'Copy failed'));
+  } else {
+    setCopyFeedback(btn, fallbackCopyText(code) ? 'Copied!' : 'Copy failed');
+  }
 }
 
 const QUIZ = [
@@ -1187,6 +1216,7 @@ QUIZ.forEach((item, qi) => {
 
   item.opts.forEach((txt, oi) => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'quiz-opt';
     b.textContent = txt;
     b.onclick = () => {
